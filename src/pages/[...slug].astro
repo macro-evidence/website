@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+const { title, kicker, lead, description, version, status, updated } = doc.data;
+const lastUpdated = updated.toISOString().slice(0, 10);
+---
+
+<Layout title={`${title} | Macro Evidence`} description={description}>
+  <PageIntro kicker={kicker} title={title} lead={lead} />
+
+  <section class="section policy-page">
+    <div class="site-container reading policy-reading-wide">
+      <article class="policy-text">
+        <p class="policy-status">
+          Version {version} · {status}<br />&#32;Last updated {lastUpdated}
+        </p>
+        <Content />
+      </article>
+    </div>
+  </section>
+</Layout>
