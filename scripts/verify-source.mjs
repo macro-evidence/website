@@ -65,7 +65,11 @@ const requiredFiles = [
   'scripts/verify-assets.mjs',
   'scripts/verify-dist.mjs',
   'src/content.config.ts',
+  'src/content/docs/governance/organization-charter.md',
+  'src/content/docs/governance/decision-making.md',
   'src/content/docs/governance/documentation-standards.md',
+  'src/content/docs/code-of-conduct.md',
+  'src/components/DocumentStatus.astro',
   'src/pages/[...slug].astro',
   'scripts/markdown-plugins.mjs',
   'src/layouts/Layout.astro',
@@ -74,8 +78,6 @@ const requiredFiles = [
   'src/components/ThemeControl.astro',
   'src/components/PublicRecordCard.astro',
   'src/pages/governance/index.astro',
-  'src/pages/governance/organization-charter.astro',
-  'src/pages/governance/decision-making.astro',
   'src/pages/governance/decisions/index.astro',
   'src/pages/governance/decisions/0001-evidence-paced-roadmap-and-shared-foundation-growth.astro',
   'src/pages/governance/decisions/0002-license-governance-content-under-cc-by-sa-4-0.astro',
@@ -91,7 +93,6 @@ const requiredFiles = [
   'src/pages/governance/decisions/0012-define-github-contributor-rights-enforcement-architecture.astro',
   'src/pages/governance/decisions/0013-consolidate-governance-publication-into-the-website-repository.astro',
   'src/pages/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository.astro',
-  'src/pages/code-of-conduct.astro',
   'src/pages/contribute.astro',
   'src/pages/security.astro',
   'src/pages/trademarks.astro',
@@ -603,15 +604,17 @@ if (!/under active development/i.test(llms))
     'llms.txt must preserve the current MDO development-state qualifier.',
   );
 
-// Versioned policy pages: the version, the status and the date of the page
-// must match the first changelog entry. A page is an Astro page or a Markdown
-// document (Governance decision 0014), never both. A Markdown document states
-// its version, status and date in frontmatter.
-const policyPages = [
-  'governance/organization-charter',
-  'governance/decision-making',
-  'governance/documentation-standards',
-];
+// Normative documents are Markdown files in src/content/docs (Governance
+// decision 0014). Each document states its kind in frontmatter. A document has
+// one form: no Astro page exists at the address of a document. A versioned
+// policy states its version, status and date in frontmatter, and they must
+// match the first changelog entry.
+const docKinds = {
+  'governance/organization-charter': 'policy',
+  'governance/decision-making': 'policy',
+  'governance/documentation-standards': 'policy',
+  'code-of-conduct': 'plain',
+};
 const exists = async (path) => {
   try {
     await stat(join(root, path));
@@ -620,55 +623,47 @@ const exists = async (path) => {
     return false;
   }
 };
-for (const page of policyPages) {
-  const astroPath = `src/pages/${page}.astro`;
-  const markdownPath = `src/content/docs/${page}.md`;
-  const hasAstro = await exists(astroPath);
-  const hasMarkdown = await exists(markdownPath);
-  if (hasAstro === hasMarkdown)
+for (const path of repoFiles) {
+  const rel = relative(root, path).replaceAll('\\', '/');
+  if (!rel.startsWith('src/content/docs/') || !rel.endsWith('.md')) continue;
+  const id = rel.slice('src/content/docs/'.length, -'.md'.length);
+  if (await exists(`src/pages/${id}.astro`))
     throw new Error(
-      `${page} must exist as exactly one of an Astro page or a Markdown document.`,
+      `${id} must exist as exactly one of an Astro page or a Markdown document.`,
     );
-  let version;
-  let date;
-  let firstEntry;
-  if (hasAstro) {
-    const pageSource = await readFile(join(root, astroPath), 'utf8');
-    const status = pageSource.match(
-      /<p class="policy-status">\s*Version (\d+\.\d+\.\d+) · Active\s*<br \/>\s*(?:&#32;)?\s*Last updated (\d{4}-\d{2}-\d{2})\s*<\/p>/,
+  const markdown = (await readFile(path, 'utf8')).replaceAll('\r\n', '\n');
+  const frontmatter = markdown.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
+  const field = (name) =>
+    frontmatter.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1]?.trim();
+  const kind = field('kind');
+  if (!['policy', 'plain'].includes(kind))
+    throw new Error(`${rel} frontmatter must state a known kind.`);
+  if (id in docKinds && docKinds[id] !== kind)
+    throw new Error(`${rel} must have the kind ${docKinds[id]}.`);
+  if (kind !== 'policy') continue;
+  const version = field('version');
+  const date = field('updated');
+  if (!version || !date || field('status') !== 'Active')
+    throw new Error(
+      `${rel} frontmatter must state an Active status, a version and a date.`,
     );
-    if (!status)
-      throw new Error(`${astroPath} must open with its policy status line.`);
-    [, version, date] = status;
-    firstEntry = pageSource.match(
-      /<h2 id="changelog">\s*Changelog\s*<\/h2>\s*<h3 id="[^"]*">\s*(\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)\s*<\/h3>/,
-    );
-  } else {
-    const markdown = (
-      await readFile(join(root, markdownPath), 'utf8')
-    ).replaceAll('\r\n', '\n');
-    const frontmatter = markdown.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
-    const field = (name) =>
-      frontmatter.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1]?.trim();
-    version = field('version');
-    date = field('updated');
-    if (!version || !date || field('status') !== 'Active')
-      throw new Error(
-        `${markdownPath} frontmatter must state an Active status, a version and a date.`,
-      );
-    firstEntry = markdown.match(
-      /\n## Changelog\n+### (\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)\n/,
-    );
-  }
+  const firstEntry = markdown.match(
+    /\n## Changelog\n+### (\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)\n/,
+  );
   if (!firstEntry)
     throw new Error(
-      `${page} must end with a changelog that starts with a dated version.`,
+      `${id} must end with a changelog that starts with a dated version.`,
     );
   if (version !== firstEntry[1] || date !== firstEntry[2])
     throw new Error(
-      `${page} status (${version}, ${date}) and first changelog entry (${firstEntry[1]}, ${firstEntry[2]}) disagree.`,
+      `${id} status (${version}, ${date}) and first changelog entry (${firstEntry[1]}, ${firstEntry[2]}) disagree.`,
     );
 }
+for (const id of Object.keys(docKinds))
+  await mustExist(
+    join(root, `src/content/docs/${id}.md`),
+    `src/content/docs/${id}.md`,
+  );
 
 // Markdown documents: no import or export lines outside code blocks, and the
 // Markdown processor keeps the settings that leave the text exact.

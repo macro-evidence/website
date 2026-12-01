@@ -1,0 +1,16 @@
+---
+// The status block of a normative document. It is built from the
+// frontmatter of the document, so the page never states it twice.
+interface Props {
+  kind: 'policy';
+  version: string;
+  status: string;
+  updated: Date;
+}
+const props = Astro.props;
+const lastUpdated = props.updated.toISOString().slice(0, 10);
+---
+
+<p class="policy-status">
+  Version {props.version} · {props.status}<br />&#32;Last updated {lastUpdated}
+</p>
