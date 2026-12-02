@@ -1,16 +1,63 @@
 ---
 // The status block of a normative document. It is built from the
 // frontmatter of the document, so the page never states it twice.
-interface Props {
-  kind: 'policy';
-  version: string;
-  status: string;
-  updated: Date;
+interface Link {
+  text: string;
+  href: string;
 }
-const props = Astro.props;
-const lastUpdated = props.updated.toISOString().slice(0, 10);
+interface Props {
+  kind: 'policy' | 'decision';
+  version?: string;
+  status: string;
+  updated?: Date;
+  date?: Date;
+  supersededBy?: Link[];
+  supersededInPartBy?: Link[];
+}
+const {
+  kind,
+  version,
+  status,
+  updated,
+  date,
+  supersededBy,
+  supersededInPartBy,
+} = Astro.props;
+const day = (value: Date) => value.toISOString().slice(0, 10);
+const lines = [
+  { label: 'Superseded by', links: supersededBy },
+  { label: 'Superseded in part by', links: supersededInPartBy },
+].filter((line) => line.links);
 ---
 
-<p class="policy-status">
-  Version {props.version} · {props.status}<br />&#32;Last updated {lastUpdated}
-</p>
+{
+  kind === 'policy' ? (
+    <p class="policy-status">
+      Version {version} · {status}
+      <br />
+      &#32;Last updated {updated && day(updated)}
+    </p>
+  ) : (
+    <p class="policy-status">
+      <strong>Status:</strong>&#32;{status}
+      {date && (
+        <>
+          <br />
+          &#32;<strong>Date:</strong>&#32;{day(date)}
+        </>
+      )}
+      {lines.map((line) => (
+        <>
+          <br />
+          &#32;<strong>{line.label}:</strong>&#32;
+          {line.links?.map((link, index) => (
+            <>
+              {index > 0 && ', '}
+              <a href={link.href}>{link.text}</a>
+            </>
+          ))}
+        </>
+      ))}
+    </p>
+  )
+}

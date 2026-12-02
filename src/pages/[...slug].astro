@@ -12,17 +12,44 @@ export async function getStaticPaths() {
 const { doc } = Astro.props;
 const { Content } = await render(doc);
 const data = doc.data;
+
+// A Governance decision takes its number from its file name. Its kicker, lead
+// and description follow from its kind, number, title and status.
+let { title, kicker, lead, description } =
+  data.kind === 'decision'
+    ? { title: '', kicker: '', lead: '', description: '' }
+    : data;
+if (data.kind === 'decision') {
+  const number = doc.id.split('/').pop()?.slice(0, 4);
+  title = `${number}. ${data.title}`;
+  kicker = 'Governance decision';
+  lead = 'Part of the Macro Evidence Governance decision series.';
+  description = `Governance decision ${number}: ${data.title}. Status: ${data.status}.`;
+}
 ---
 
-<Layout title={`${data.title} | Macro Evidence`} description={data.description}>
-  <PageIntro kicker={data.kicker} title={data.title} lead={data.lead} />
+<Layout title={`${title} | Macro Evidence`} description={description}>
+  <PageIntro kicker={kicker} title={title} lead={lead} />
 
   <section class="section policy-page">
     <div class="site-container reading policy-reading-wide">
       <article class="policy-text">
-        {data.kind === 'policy' && <DocumentStatus {...data} />}
+        {
+          (data.kind === 'policy' || data.kind === 'decision') && (
+            <DocumentStatus {...data} />
+          )
+        }
         <Content />
       </article>
+      {
+        data.kind === 'decision' && (
+          <div class="reference-links">
+            <a class="text-link" href="/governance/decisions">
+              All Governance decisions →
+            </a>
+          </div>
+        )
+      }
     </div>
   </section>
 </Layout>
