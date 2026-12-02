@@ -6,7 +6,7 @@ lead: "How Macro Evidence evaluates, records and approves organization-wide deci
 description: "The Macro Evidence Governance & Decision-Making Charter: decision criteria, execution model, review cadence, decision records, hierarchy and versioning."
 version: 1.0.0
 status: Active
-updated: 2026-11-25
+updated: 2026-12-02
 ---
 
 ## 1. Purpose
@@ -68,7 +68,7 @@ Governance documents have explicit precedence within their scopes.
 | Level | Canonical document |
 | --- | --- |
 | Organization mission, vision, platform roles, product relationships, durable direction | [Organization & Platform Charter](/governance/organization-charter) |
-| Organization governance and decision-making | [Governance & Decision-Making Charter](/governance/decision-making) |
+| Organization governance and decision-making | This document |
 | Documentation and ADR standards | [Documentation Standards](/governance/documentation-standards) |
 | Organization policies within their defined subjects | [Contribution Policy](/contribute); [Trademarks Policy](/trademarks) |
 | Approved legal instruments and their public operating process | [`legal/cla/`](https://github.com/macro-evidence/governance/tree/main/legal/cla) within the scope established by applicable policy and ADRs |
@@ -97,6 +97,7 @@ Governance documents are never silently modified.
 
 ## Changelog
 
-### 1.0.0 (2026-11-25)
+### 1.0.0 (2026-12-02)
 
 - Initial version. Re-established on the Macro Evidence website. The substance continues the earlier published version of this document.
+- Names this document as "This document" in the governance hierarchy table instead of linking to the page that contains it.
