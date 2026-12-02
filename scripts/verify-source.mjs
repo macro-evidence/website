@@ -79,20 +79,20 @@ const requiredFiles = [
   'src/components/PublicRecordCard.astro',
   'src/pages/governance/index.astro',
   'src/pages/governance/decisions/index.astro',
-  'src/pages/governance/decisions/0001-evidence-paced-roadmap-and-shared-foundation-growth.astro',
-  'src/pages/governance/decisions/0002-license-governance-content-under-cc-by-sa-4-0.astro',
-  'src/pages/governance/decisions/0003-license-github-community-infrastructure-under-cc-by-sa-4-0.astro',
-  'src/pages/governance/decisions/0004-adopt-tailored-contributor-covenant-3-0.astro',
-  'src/pages/governance/decisions/0005-establish-organization-wide-contribution-governance.astro',
-  'src/pages/governance/decisions/0006-preserve-licensing-flexibility-through-contributor-agreements.astro',
-  'src/pages/governance/decisions/0007-keep-content-signals-intentionally-unspecified.astro',
-  'src/pages/governance/decisions/0008-establish-mdd-as-an-organization-level-sibling-reference-layer.astro',
-  'src/pages/governance/decisions/0009-adopt-a-harmony-based-contributor-rights-system.astro',
-  'src/pages/governance/decisions/0010-preserve-cc-by-sa-default-with-explicit-legal-form-exceptions.astro',
-  'src/pages/governance/decisions/0011-use-mixed-licensing-for-github-community-content-and-executable-automation.astro',
-  'src/pages/governance/decisions/0012-define-github-contributor-rights-enforcement-architecture.astro',
-  'src/pages/governance/decisions/0013-consolidate-governance-publication-into-the-website-repository.astro',
-  'src/pages/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository.astro',
+  'src/content/docs/governance/decisions/0001-evidence-paced-roadmap-and-shared-foundation-growth.md',
+  'src/content/docs/governance/decisions/0002-license-governance-content-under-cc-by-sa-4-0.md',
+  'src/content/docs/governance/decisions/0003-license-github-community-infrastructure-under-cc-by-sa-4-0.md',
+  'src/content/docs/governance/decisions/0004-adopt-tailored-contributor-covenant-3-0.md',
+  'src/content/docs/governance/decisions/0005-establish-organization-wide-contribution-governance.md',
+  'src/content/docs/governance/decisions/0006-preserve-licensing-flexibility-through-contributor-agreements.md',
+  'src/content/docs/governance/decisions/0007-keep-content-signals-intentionally-unspecified.md',
+  'src/content/docs/governance/decisions/0008-establish-mdd-as-an-organization-level-sibling-reference-layer.md',
+  'src/content/docs/governance/decisions/0009-adopt-a-harmony-based-contributor-rights-system.md',
+  'src/content/docs/governance/decisions/0010-preserve-cc-by-sa-default-with-explicit-legal-form-exceptions.md',
+  'src/content/docs/governance/decisions/0011-use-mixed-licensing-for-github-community-content-and-executable-automation.md',
+  'src/content/docs/governance/decisions/0012-define-github-contributor-rights-enforcement-architecture.md',
+  'src/content/docs/governance/decisions/0013-consolidate-governance-publication-into-the-website-repository.md',
+  'src/content/docs/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository.md',
   'src/pages/contribute.astro',
   'src/pages/security.astro',
   'src/pages/trademarks.astro',
@@ -623,6 +623,7 @@ const exists = async (path) => {
     return false;
   }
 };
+const decisions = [];
 for (const path of repoFiles) {
   const rel = relative(root, path).replaceAll('\\', '/');
   if (!rel.startsWith('src/content/docs/') || !rel.endsWith('.md')) continue;
@@ -636,10 +637,14 @@ for (const path of repoFiles) {
   const field = (name) =>
     frontmatter.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1]?.trim();
   const kind = field('kind');
-  if (!['policy', 'plain'].includes(kind))
+  if (!['policy', 'plain', 'decision'].includes(kind))
     throw new Error(`${rel} frontmatter must state a known kind.`);
   if (id in docKinds && docKinds[id] !== kind)
     throw new Error(`${rel} must have the kind ${docKinds[id]}.`);
+  if (kind === 'decision') {
+    decisions.push({ id, markdown, frontmatter, field });
+    continue;
+  }
   if (kind !== 'policy') continue;
   const version = field('version');
   const date = field('updated');
@@ -658,6 +663,72 @@ for (const path of repoFiles) {
     throw new Error(
       `${id} status (${version}, ${date}) and first changelog entry (${firstEntry[1]}, ${firstEntry[2]}) disagree.`,
     );
+}
+// Governance decisions: the lifecycle rules of Documentation Standards §5.2.
+// The schema checks the combination of fields. This check reads the files:
+// the numbers have no gap, each link names an existing later decision, a note
+// follows the lifecycle lines, and the index lists every decision.
+const linksOf = (frontmatter, key) => {
+  const block =
+    frontmatter.match(new RegExp(`^${key}:\\n((?: {2}.*\\n?)+)`, 'm'))?.[1] ??
+    '';
+  return [...block.matchAll(/- text: "([^"]*)"\n {4}href: "([^"]*)"/g)].map(
+    (m) => ({
+      text: m[1],
+      href: m[2],
+    }),
+  );
+};
+const decisionIds = decisions.map((d) => d.id).sort();
+const numberOf = (id) => Number(id.split('/').pop().slice(0, 4));
+const decisionsIndex = await readFile(
+  join(root, 'src/pages/governance/decisions/index.astro'),
+  'utf8',
+);
+decisionIds.forEach((id, i) => {
+  if (!/^governance\/decisions\/\d{4}-[a-z0-9-]+$/.test(id))
+    throw new Error(`${id} is not a decision file name.`);
+  if (numberOf(id) !== i + 1)
+    throw new Error(
+      `${id} breaks the decision numbers: expected ${String(i + 1).padStart(4, '0')}.`,
+    );
+  if (!decisionsIndex.includes(`href="/${id}"`))
+    throw new Error(`The decisions index does not list ${id}.`);
+});
+for (const { id, markdown, frontmatter, field } of decisions) {
+  const body = markdown.replace(/^---\n[\s\S]*?\n---\n+/, '');
+  const notes = body.split('\n').filter((line) => line.startsWith('> [!NOTE]'));
+  const supersededBy = linksOf(frontmatter, 'supersededBy');
+  const inPart = linksOf(frontmatter, 'supersededInPartBy');
+  if (notes.length > 1)
+    throw new Error(`${id} carries more than one note block.`);
+  if (notes.length === 1) {
+    if (field('status') !== 'Accepted')
+      throw new Error(`${id} carries a note block and is not Accepted.`);
+    if (!body.startsWith('> [!NOTE]'))
+      throw new Error(
+        `${id} must place its note block directly after the lifecycle lines.`,
+      );
+  }
+  if (inPart.length) {
+    const note = body.split(/\n\n/)[0];
+    if (notes.length !== 1)
+      throw new Error(
+        `${id} is superseded in part and must carry one note block.`,
+      );
+    for (const link of inPart)
+      if (!note.includes(`](${link.href})`))
+        throw new Error(`The note of ${id} must link to ${link.href}.`);
+  }
+  for (const link of [...supersededBy, ...inPart]) {
+    const target = link.href.slice(1);
+    if (!decisionIds.includes(target))
+      throw new Error(`${id} links to ${link.href}, which is not a decision.`);
+    if (numberOf(target) <= numberOf(id))
+      throw new Error(
+        `${id} is superseded by an earlier decision: ${link.href}.`,
+      );
+  }
 }
 for (const id of Object.keys(docKinds))
   await mustExist(
