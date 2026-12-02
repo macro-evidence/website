@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import DocumentStatus from '../components/DocumentStatus.astro';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -10,19 +11,16 @@ export async function getStaticPaths() {
 
 const { doc } = Astro.props;
 const { Content } = await render(doc);
-const { title, kicker, lead, description, version, status, updated } = doc.data;
-const lastUpdated = updated.toISOString().slice(0, 10);
+const data = doc.data;
 ---
 
-<Layout title={`${title} | Macro Evidence`} description={description}>
-  <PageIntro kicker={kicker} title={title} lead={lead} />
+<Layout title={`${data.title} | Macro Evidence`} description={data.description}>
+  <PageIntro kicker={data.kicker} title={data.title} lead={data.lead} />
 
   <section class="section policy-page">
     <div class="site-container reading policy-reading-wide">
       <article class="policy-text">
-        <p class="policy-status">
-          Version {version} · {status}<br />&#32;Last updated {lastUpdated}
-        </p>
+        {data.kind === 'policy' && <DocumentStatus {...data} />}
         <Content />
       </article>
     </div>

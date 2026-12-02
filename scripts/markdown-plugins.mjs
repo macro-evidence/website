@@ -21,17 +21,41 @@ export const markdownOnly = defineMdastPlugin({
   },
 });
 
-// The note block, the table scroll wrapper and the focusable code block.
+// The Markdown processor writes a line break between the text of a list item
+// and its nested list. The hand-written pages had none, so the item text read
+// as two words. White space that touches a list block is removed. White space
+// between two inline elements stays.
+const LIST_BLOCKS = new Set(['li', 'ol', 'ul', 'p']);
+const isListBlock = (node) =>
+  node?.type === 'element' && LIST_BLOCKS.has(node.tagName);
+
+// The note block, the table scroll wrapper, the focusable code block and the
+// list white space.
 export const documentElements = defineHastPlugin({
   name: 'document-elements',
   before(_root, ctx) {
     ctx.data.heading = '';
   },
   element: {
-    filter: ['h2', 'h3', 'table', 'pre', 'blockquote'],
+    filter: ['h2', 'h3', 'table', 'pre', 'blockquote', 'li', 'ol', 'ul'],
     visit(node, ctx) {
       if (node.tagName === 'h2' || node.tagName === 'h3') {
         ctx.data.heading = ctx.textContent(node);
+        return;
+      }
+      if (
+        node.tagName === 'li' ||
+        node.tagName === 'ol' ||
+        node.tagName === 'ul'
+      ) {
+        node.children.forEach((child, index) => {
+          if (child.type !== 'text' || child.value.trim() !== '') return;
+          const before = node.children[index - 1];
+          const after = node.children[index + 1];
+          if (!before || !after || isListBlock(before) || isListBlock(after)) {
+            ctx.removeNode(child);
+          }
+        });
         return;
       }
       if (node.tagName === 'pre') {

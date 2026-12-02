@@ -1,4 +1,5 @@
 ---
+kind: policy
 title: Documentation Standards
 kicker: Governance
 lead: How Macro Evidence owns, writes, versions and records its documentation and decisions.
