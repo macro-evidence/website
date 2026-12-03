@@ -19,6 +19,7 @@
     "verify:source": "node scripts/verify-source.mjs",
     "verify:assets": "node scripts/verify-assets.mjs",
     "verify:dist": "node scripts/verify-dist.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
     "build": "npm run format:check && npm run lint && npm run verify:source && npm run verify:assets && astro check && astro build && npm run copy:licenses && npm run verify:dist",
     "preview": "astro preview",
     "release:verify": "npm run build && npm audit --audit-level=moderate",

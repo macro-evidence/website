@@ -64,6 +64,7 @@ const requiredFiles = [
   'scripts/verify-source.mjs',
   'scripts/verify-assets.mjs',
   'scripts/verify-dist.mjs',
+  'scripts/verify-live.mjs',
   'src/content.config.ts',
   'src/content/docs/governance/organization-charter.md',
   'src/content/docs/governance/decision-making.md',
@@ -450,6 +451,7 @@ for (const [name, expected] of Object.entries({
   'verify:source': 'node scripts/verify-source.mjs',
   'verify:assets': 'node scripts/verify-assets.mjs',
   'verify:dist': 'node scripts/verify-dist.mjs',
+  'verify:live': 'node scripts/verify-live.mjs',
   'copy:licenses': 'node scripts/copy-license-files.mjs',
   format:
     'prettier --write src/**/*.{astro,css,ts,js} public/**/*.js scripts/**/*.mjs *.{mjs,json,jsonc} .github/**/*.{yml,yaml}',
