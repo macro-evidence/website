@@ -5,10 +5,10 @@
   "description": "Source for the official Macro Evidence organization website.",
   "type": "module",
   "license": "Apache-2.0",
-  "packageManager": "npm@12.2.1",
+  "packageManager": "npm@12.2.3",
   "engines": {
     "node": "24.22.1",
-    "npm": "12.2.1"
+    "npm": "12.2.3"
   },
   "allowScripts": {
     "esbuild@0.28.1": true

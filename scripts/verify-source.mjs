@@ -367,11 +367,12 @@ for (const field of ['name', 'version', 'license']) {
   if (lockRoot[field] !== packageJson[field])
     throw new Error(`package-lock root ${field} must match package.json.`);
 }
-if (packageJson.packageManager !== 'npm@12.2.1')
+const npmBaseline = '12.2.3';
+if (packageJson.packageManager !== `npm@${npmBaseline}`)
   throw new Error('Unexpected packageManager baseline.');
 if (
   packageJson.engines?.node !== '24.22.1' ||
-  packageJson.engines?.npm !== '12.2.1'
+  packageJson.engines?.npm !== npmBaseline
 )
   throw new Error('Unexpected Node/npm release baseline.');
 for (const dependencyGroup of ['dependencies', 'devDependencies']) {
@@ -827,6 +828,19 @@ for (const workflowPath of await walk(workflowDir)) {
         `GitHub Action must be pinned to a full commit SHA: ${match[1]}`,
       );
   }
+}
+const verificationWorkflow = await readFile(
+  join(workflowDir, 'verification.yml'),
+  'utf8',
+);
+for (const required of [
+  `npm install --global npm@${npmBaseline} --ignore-scripts`,
+  `test "$(npm --version)" = "${npmBaseline}"`,
+]) {
+  if (!verificationWorkflow.includes(required))
+    throw new Error(
+      `Verification workflow must pin the npm baseline: ${required}`,
+    );
 }
 
 const contentLicense = await readFile(join(root, 'LICENSING.md'), 'utf8');
