@@ -13,5 +13,7 @@ const { kicker, title, description, href, linkLabel } = Astro.props;
   <span class="record-kicker">{kicker}</span>
   <h3>{title}</h3>
   <p>{description}</p>
-  <a class="record-link" href={href}>{linkLabel} →</a>
+  <a class="record-link" href={href}>
+    {linkLabel} →
+  </a>
 </article>

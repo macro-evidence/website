@@ -101,21 +101,19 @@ const groups = [
       </a>
     </div>
 
-    {
-      groups.map((group) => (
-        <nav aria-label={`${group.label} footer navigation`}>
-          <h2>{group.label}</h2>
-          {group.links.map((item) => (
-            <a
-              href={item.href}
-              aria-current={current(item.href) ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      ))
-    }
+    {groups.map((group) => (
+      <nav aria-label={`${group.label} footer navigation`}>
+        <h2>{group.label}</h2>
+        {group.links.map((item) => (
+          <a
+            href={item.href}
+            aria-current={current(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    ))}
   </div>
 
   <div class="site-container footer-compact">
@@ -131,45 +129,45 @@ const groups = [
     </a>
 
     <div class="footer-disclosures">
-      {
-        groups.map((group) => (
-          <details>
-            <summary>
-              <span>{group.label}</span>
-              <svg
-                class="disclosure-chevron"
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
+      {groups.map((group) => (
+        <details>
+          <summary>
+            <span>{group.label}</span>
+            <svg
+              class="disclosure-chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 3.5 4.5 4.5L6 12.5" />
+            </svg>
+          </summary>
+          <nav aria-label={`${group.label} footer navigation`}>
+            {group.links.map((item) => (
+              <a
+                href={item.href}
+                aria-current={current(item.href) ? 'page' : undefined}
               >
-                <path d="m6 3.5 4.5 4.5L6 12.5" />
-              </svg>
-            </summary>
-            <nav aria-label={`${group.label} footer navigation`}>
-              {group.links.map((item) => (
-                <a
-                  href={item.href}
-                  aria-current={current(item.href) ? 'page' : undefined}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </details>
-        ))
-      }
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </details>
+      ))}
     </div>
   </div>
 
   <div class="site-container footer-base">
     <p>© {copyrightYears} Macro Evidence</p>
-    <div class="footer-theme"><ThemeControl /></div>
+    <div class="footer-theme">
+      <ThemeControl />
+    </div>
   </div>
 </footer>
 

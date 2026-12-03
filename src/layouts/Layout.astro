@@ -45,9 +45,11 @@ const isHome = canonical.pathname === '/';
     <meta name="theme-color" content="#245B8A" />
     <meta
       name="robots"
-      content={noindex
-        ? 'noindex, nofollow'
-        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+      content={
+        noindex
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      }
     />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" type="application/xml" href={sitemap} />
@@ -92,19 +94,19 @@ const isHome = canonical.pathname === '/';
     <title>{title}</title>
   </head>
   <body>
-    {
-      isHome && (
-        <div
-          itemscope
-          itemtype="https://schema.org/WebSite"
-          itemid="https://macro-evidence.com/#website"
-        >
-          <link itemprop="url" href="https://macro-evidence.com/" />
-          <meta itemprop="name" content="Macro Evidence" />
-        </div>
-      )
-    }
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    {isHome && (
+      <div
+        itemscope
+        itemtype="https://schema.org/WebSite"
+        itemid="https://macro-evidence.com/#website"
+      >
+        <link itemprop="url" href="https://macro-evidence.com/" />
+        <meta itemprop="name" content="Macro Evidence" />
+      </div>
+    )}
+    <a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
     <Header />
     <main id="main-content" class="site-main">
       <slot />

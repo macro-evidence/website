@@ -29,26 +29,28 @@ const current = (href: string) =>
 
     <div class="desktop-cluster">
       <nav class="desktop-nav" aria-label="Primary navigation">
-        {
-          primary.map((item) => (
-            <a
-              href={item.href}
-              aria-current={current(item.href) ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          ))
-        }
+        {primary.map((item) => (
+          <a
+            href={item.href}
+            aria-current={current(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
         <a
           href="/sponsor"
-          aria-current={current('/sponsor') ? 'page' : undefined}>Sponsor</a
+          aria-current={current('/sponsor') ? 'page' : undefined}
         >
+          Sponsor
+        </a>
       </nav>
       <a
         class="contact-action"
         href="/contact"
-        aria-current={current('/contact') ? 'page' : undefined}>Contact</a
+        aria-current={current('/contact') ? 'page' : undefined}
       >
+        Contact
+      </a>
     </div>
 
     <details class="compact-menu">
@@ -91,24 +93,26 @@ const current = (href: string) =>
       </summary>
       <div class="compact-panel">
         <nav aria-label="Compact navigation">
-          {
-            primary.map((item) => (
-              <a
-                href={item.href}
-                aria-current={current(item.href) ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            ))
-          }
+          {primary.map((item) => (
+            <a
+              href={item.href}
+              aria-current={current(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
           <a
             href="/contact"
-            aria-current={current('/contact') ? 'page' : undefined}>Contact</a
+            aria-current={current('/contact') ? 'page' : undefined}
           >
+            Contact
+          </a>
           <a
             href="/sponsor"
-            aria-current={current('/sponsor') ? 'page' : undefined}>Sponsor</a
+            aria-current={current('/sponsor') ? 'page' : undefined}
           >
+            Sponsor
+          </a>
         </nav>
         <ThemeControl mode="inline" />
       </div>

@@ -34,22 +34,18 @@ if (data.kind === 'decision') {
   <section class="section policy-page">
     <div class="site-container reading policy-reading-wide">
       <article class="policy-text">
-        {
-          (data.kind === 'policy' || data.kind === 'decision') && (
-            <DocumentStatus {...data} />
-          )
-        }
+        {(data.kind === 'policy' || data.kind === 'decision') && (
+          <DocumentStatus {...data} />
+        )}
         <Content />
       </article>
-      {
-        data.kind === 'decision' && (
-          <div class="reference-links">
-            <a class="text-link" href="/governance/decisions">
-              All Governance decisions →
-            </a>
-          </div>
-        )
-      }
+      {data.kind === 'decision' && (
+        <div class="reference-links">
+          <a class="text-link" href="/governance/decisions">
+            All Governance decisions →
+          </a>
+        </div>
+      )}
     </div>
   </section>
 </Layout>
