@@ -70,6 +70,7 @@ const requiredFiles = [
   'src/content/docs/governance/decision-making.md',
   'src/content/docs/governance/documentation-standards.md',
   'src/content/docs/code-of-conduct.md',
+  'src/content/docs/legal/contributor-agreements/index.md',
   'src/content/docs/legal/contributor-agreements/icla.md',
   'src/content/docs/legal/contributor-agreements/ecla.md',
   'src/content/docs/legal/contributor-agreements/process.md',
@@ -627,6 +628,7 @@ const docKinds = {
   'governance/decision-making': 'policy',
   'governance/documentation-standards': 'policy',
   'code-of-conduct': 'plain',
+  'legal/contributor-agreements/index': 'plain',
   'legal/contributor-agreements/icla': 'policy',
   'legal/contributor-agreements/ecla': 'policy',
   'legal/contributor-agreements/process': 'policy',
@@ -749,6 +751,17 @@ for (const { id, markdown, frontmatter, field } of decisions) {
         `${id} is superseded by an earlier decision: ${link.href}.`,
       );
   }
+}
+// The contributor agreements index lists every document of its section.
+const agreementsIndex = await readFile(
+  join(root, 'src/content/docs/legal/contributor-agreements/index.md'),
+  'utf8',
+);
+for (const id of Object.keys(docKinds)) {
+  const section = 'legal/contributor-agreements/';
+  if (!id.startsWith(section) || id === `${section}index`) continue;
+  if (!agreementsIndex.includes(`](/${id})`))
+    throw new Error(`The contributor agreements index does not list ${id}.`);
 }
 for (const id of Object.keys(docKinds))
   await mustExist(
