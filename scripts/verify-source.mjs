@@ -70,6 +70,13 @@ const requiredFiles = [
   'src/content/docs/governance/decision-making.md',
   'src/content/docs/governance/documentation-standards.md',
   'src/content/docs/code-of-conduct.md',
+  'src/content/docs/legal/contributor-agreements/icla.md',
+  'src/content/docs/legal/contributor-agreements/ecla.md',
+  'src/content/docs/legal/contributor-agreements/process.md',
+  'src/content/docs/legal/contributor-agreements/privacy.md',
+  'src/content/docs/legal/contributor-agreements/third-party-material.md',
+  'src/content/docs/legal/contributor-agreements/github-enforcement.md',
+  'src/content/docs/legal/contributor-agreements/provenance-and-customization.md',
   'src/components/DocumentStatus.astro',
   'src/pages/[...slug].astro',
   'scripts/markdown-plugins.mjs',
@@ -620,6 +627,13 @@ const docKinds = {
   'governance/decision-making': 'policy',
   'governance/documentation-standards': 'policy',
   'code-of-conduct': 'plain',
+  'legal/contributor-agreements/icla': 'policy',
+  'legal/contributor-agreements/ecla': 'policy',
+  'legal/contributor-agreements/process': 'policy',
+  'legal/contributor-agreements/privacy': 'policy',
+  'legal/contributor-agreements/third-party-material': 'policy',
+  'legal/contributor-agreements/github-enforcement': 'policy',
+  'legal/contributor-agreements/provenance-and-customization': 'policy',
 };
 const exists = async (path) => {
   try {

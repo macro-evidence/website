@@ -13,13 +13,17 @@ const page = {
   description: z.string().min(1),
 };
 
-// A versioned policy: version, status and last-updated date.
+// A versioned policy: version, status and last-updated date. A form that the
+// source document marks in its status line (for example "Public reference
+// form; not itself an executed agreement") states that mark in "statusNote".
+// The page shows it as a note block under the status lines.
 const policy = z
   .object({
     kind: z.literal('policy'),
     ...page,
     version: z.string().regex(/^\d+\.\d+\.\d+$/),
     status: z.enum(['Active', 'Draft', 'Superseded']),
+    statusNote: z.string().min(1).optional(),
     updated: z.date(),
   })
   .strict();

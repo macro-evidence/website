@@ -167,7 +167,7 @@
 }
 
 .policy-text .policy-status {
-  margin-bottom: 0;
+  margin-bottom: 1.25rem;
   color: var(--muted);
   font-size: 0.94rem;
   font-weight: 700;
