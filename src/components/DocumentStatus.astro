@@ -30,34 +30,32 @@ const lines = [
 ].filter((line) => line.links);
 ---
 
-{
-  kind === 'policy' ? (
-    <p class="policy-status">
-      Version {version} · {status}
-      <br />
-      &#32;Last updated {updated && day(updated)}
-    </p>
-  ) : (
-    <p class="policy-status">
-      <strong>Status:</strong>&#32;{status}
-      {date && (
-        <>
-          <br />
-          &#32;<strong>Date:</strong>&#32;{day(date)}
-        </>
-      )}
-      {lines.map((line) => (
-        <>
-          <br />
-          &#32;<strong>{line.label}:</strong>&#32;
-          {line.links?.map((link, index) => (
-            <>
-              {index > 0 && ', '}
-              <a href={link.href}>{link.text}</a>
-            </>
-          ))}
-        </>
-      ))}
-    </p>
-  )
-}
+{kind === 'policy' ? (
+  <p class="policy-status">
+    Version {version} · {status}
+    <br />
+    &#32;Last updated {updated && day(updated)}
+  </p>
+) : (
+  <p class="policy-status">
+    <strong>Status:</strong>&#32;{status}
+    {date && (
+      <>
+        <br />
+        &#32;<strong>Date:</strong>&#32;{day(date)}
+      </>
+    )}
+    {lines.map((line) => (
+      <>
+        <br />
+        &#32;<strong>{line.label}:</strong>&#32;
+        {line.links?.map((link, index) => (
+          <>
+            {index > 0 && ', '}
+            <a href={link.href}>{link.text}</a>
+          </>
+        ))}
+      </>
+    ))}
+  </p>
+)}
