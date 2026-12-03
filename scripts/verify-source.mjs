@@ -392,17 +392,20 @@ if (packageJson.devDependencies?.['markdownlint-cli'] !== '0.50.1')
   throw new Error(
     'Markdown lint dependency must remain exactly pinned to markdownlint-cli@0.50.1.',
   );
+// markdownlint-cli reaches katex through micromark-extension-math, which
+// declares katex ^0.16.0. Advisory GHSA-238p-pmpm-9mq7 affects katex 0.11.0
+// up to 0.18.1, so the override is the only way out of the affected range.
+// Remove it when a markdownlint-cli release resolves katex 0.18.2 or later
+// without it.
 const expectedMarkdownlintOverrides = {
-  'js-yaml': '5.4.3',
   katex: '0.19.0',
-  'smol-toml': '1.9.1',
 };
 if (
   JSON.stringify(packageJson.overrides?.['markdownlint-cli'] ?? {}) !==
   JSON.stringify(expectedMarkdownlintOverrides)
 )
   throw new Error(
-    'The reviewed markdownlint-cli security overrides must remain pinned to js-yaml 5.4.3, katex 0.19.0, and smol-toml 1.9.1.',
+    'The reviewed markdownlint-cli security override must remain pinned to katex 0.19.0 and be the only override.',
   );
 
 const markdownlintText = await readFile(
