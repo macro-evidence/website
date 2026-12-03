@@ -138,6 +138,7 @@ The release path verifies canonical code/configuration formatting, Markdown stru
 | `npm run copy:licenses` | Exact website and Inter license material carried into built output |
 | `npm run verify:dist` | Generated routes, metadata, links, resources, security, and licensing output |
 | `npm run release:verify` | Full build plus vulnerability audit of all dependencies |
+| `npm run verify:live` | Read-only comparison of the deployed site with the built output (status, bytes, headers, redirects). Run by hand after a deploy. Not part of `release:verify` |
 
 GitHub Actions runs the release verification path for pull requests, pushes to `main`, and manual dispatch with read-only permissions, the `ubuntu-24.04` runner, SHA-pinned actions, the exact Node/npm baseline, and a clean `npm ci`. CI verifies candidates but has no deployment authority.
 
@@ -145,7 +146,7 @@ Dependabot opens bounded weekly pull requests for npm dependencies and GitHub Ac
 
 The production target is Cloudflare Workers Static Assets. [`wrangler.jsonc`](wrangler.jsonc) serves the audited `./dist`, uses the generated `404.html` for unmatched routes, preserves no-trailing-slash URLs, binds production to `macro-evidence.com`, and disables both `workers.dev` and Preview URLs. No Worker application script is used. The deployment and verification boundary is recorded in [decision 0004](decisions/0004-static-deployment-and-verification-boundary.md).
 
-Local `npm run preview` verifies the generated site, but it does not prove Cloudflare's application of `_headers` or other host behavior. Publication is a separate authorized release action using an explicitly selected Wrangler version. After deployment, verify the live domain, routing, response headers, static assets, host behavior, and any host-injected analytics/RUM or other unexpected behavior.
+Local `npm run preview` verifies the generated site, but it does not prove Cloudflare's application of `_headers` or other host behavior. Publication is a separate authorized release action using an explicitly selected Wrangler version. After deployment, run `npm run verify:live` against the build that was deployed, and verify any host-injected analytics/RUM or other unexpected behavior.
 
 ## Governance and decisions
 
