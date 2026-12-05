@@ -11,7 +11,7 @@ Canonical website: https://macro-evidence.com/
 - [Software](https://macro-evidence.com/software): Current software scope and the Macro Evidence–MDO relationship.
 - [About](https://macro-evidence.com/about): Organization mission, identity, and stewardship posture.
 - [Principles](https://macro-evidence.com/principles): Engineering and decision principles used in the work.
-- [Contribute](https://macro-evidence.com/contribute): Contribution orientation and links to canonical contributor policy.
+- [Contribute](https://macro-evidence.com/contribute): The Contribution Policy: how contributions are proposed, reviewed and accepted, and how contributor rights are handled.
 
 ## Canonical public records
 
@@ -19,7 +19,6 @@ Canonical website: https://macro-evidence.com/
 - [Governance & Decision-Making Charter](https://macro-evidence.com/governance/decision-making): Decision criteria, review, and Architecture Decision Records.
 - [Documentation Standards](https://macro-evidence.com/governance/documentation-standards): Documentation ownership, writing, formatting, naming, and commit conventions.
 - [Governance decisions](https://macro-evidence.com/governance/decisions): Organization-level decision records and their statuses.
-- [Contribution Policy](https://github.com/macro-evidence/governance/blob/main/CONTRIBUTION_POLICY.md): Organization-wide participation, acceptance, contributor-rights, and stewardship policy.
 - [Trademarks Policy](https://macro-evidence.com/trademarks): Name, mark, and visual-identity use policy.
 - [Security Policy](https://github.com/macro-evidence/.github/blob/main/SECURITY.md): Canonical vulnerability-reporting policy.
 
