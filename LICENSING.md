@@ -8,7 +8,20 @@ Unless specifically identified otherwise, the human-readable institutional prose
 
 This scope includes page copy, headings, descriptive metadata, and other authored prose embedded in Astro templates. Where an Astro source file contains both program/source code and rendered prose, the prose is covered by CC BY-SA 4.0 while the surrounding source code remains covered by Apache-2.0 as described below.
 
+The Individual and Entity Contributor License Agreement reference forms are identified otherwise. They are covered by the file-level exception in the next section.
+
 Some website-owned orientation summarizes or adapts public Macro Evidence governance, contribution, security, or policy material. The website does not maintain synchronized copies of those canonical records. Relevant pages link to the owning public repository when the complete current record is needed.
+
+## Harmony-derived contributor-agreement forms — CC BY 3.0
+
+The following files are adapted from the Harmony Contributor License Agreement Version 1.0 templates and are distributed under **Creative Commons Attribution 3.0 Unported (CC BY 3.0)** with the attribution/provenance notice contained in each form:
+
+- `src/content/docs/legal/contributor-agreements/icla.md`
+- `src/content/docs/legal/contributor-agreements/ecla.md`
+
+The pages `/legal/contributor-agreements/icla` and `/legal/contributor-agreements/ecla` publish the text of these files with the same notice. Upstream Harmony source and policy information: <https://www.harmonyagreements.org/agreements> and <https://www.harmonyagreements.org/policies>.
+
+The CC BY 3.0 boundary applies to these adapted legal forms. The CC BY-SA 4.0 grant above and the Apache-2.0 grant below do not apply to the text of these files, although the files sit in the source tree. The boundary does not change the outbound license of contributions governed by the agreements and does not change the licenses of Macro Evidence software, other visitor-facing content, trademarks, or identity assets.
 
 ## Website source/software — Apache-2.0
 
@@ -26,4 +39,4 @@ Third-party dependencies and other third-party material retain their own license
 
 The website uses `@fontsource-variable/inter@5.3.0` at build time to emit a first-party-served Inter webfont. Inter remains third-party font software under the SIL Open Font License 1.1 and is not covered by either the repository's Apache-2.0 grant or the visitor-content CC BY-SA 4.0 grant. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-The public `/licensing` route provides a visitor-facing orientation to these categories and exposes the applicable license texts under `/licenses/`.
+The public `/licensing` route provides a visitor-facing orientation to these categories and exposes the applicable license texts under `/licenses/`. The CC BY 3.0 text for the contributor-agreement reference forms is not copied under `/licenses/`. Each form carries its own attribution and provenance notice.
