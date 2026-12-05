@@ -100,7 +100,7 @@ Responsive behavior is one fluid system with bounded breakpoints. The compact he
 | `/principles` | Engineering and decision principles |
 | `/about` | Mission, vision, identity, and stewardship posture |
 | `/governance` | First-party governance orientation and explicit links to canonical public records |
-| `/contribute` | Contribution orientation, contributor-rights boundary, and canonical source links |
+| `/contribute` | Contribution Policy |
 | `/sponsor` | Sponsorship purpose and independence boundary |
 | `/contact` | Inquiry routing |
 | `/privacy` | Website-specific data-handling orientation |
@@ -154,7 +154,7 @@ Organization-wide mission and platform scope, governance, documentation standard
 
 Repository-specific architecture and public-interface decisions are indexed in [`decisions/README.md`](decisions/README.md). Decisions that genuinely apply across multiple Macro Evidence repositories belong in [governance's `decisions/`](https://github.com/macro-evidence/governance/tree/main/decisions). Read the applicable ADR before changing a durable boundary; routine copy edits, link corrections, and ordinary maintenance do not require a new ADR unless they cross one.
 
-The website's `/contribute` and `/security` routes are visitor-facing orientation, not canonical policy records. Organization-wide participation, acceptance, and contributor-rights policy is canonical in the governance repository's [Contribution Policy](https://github.com/macro-evidence/governance/blob/main/CONTRIBUTION_POLICY.md); vulnerability-reporting policy is canonical in the [Security Policy](https://github.com/macro-evidence/.github/blob/main/SECURITY.md) maintained by `macro-evidence/.github`.
+The website's `/security` route is visitor-facing orientation, not a canonical policy record. Vulnerability-reporting policy is canonical in the [Security Policy](https://github.com/macro-evidence/.github/blob/main/SECURITY.md) maintained by `macro-evidence/.github`. The Contribution Policy is published at [`/contribute`](https://macro-evidence.com/contribute).
 
 ## Licensing
 
