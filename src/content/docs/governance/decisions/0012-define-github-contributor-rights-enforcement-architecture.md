@@ -30,7 +30,7 @@ Adopt the following enforcement architecture as the operational design, subject 
 - fail closed when rights coverage cannot be established, the status cannot be published or bound correctly, or a material enforcement assumption is not verified; and
 - require suspension, expiry, account revalidation, or key-rotation events to trigger stale-status revalidation before affected pull requests can merge.
 
-The detailed security invariants and configuration requirements are maintained in [`legal/cla/GITHUB_ENFORCEMENT.md`](https://github.com/macro-evidence/governance/blob/main/legal/cla/GITHUB_ENFORCEMENT.md). The contributor-agreement process remains the canonical owner of execution, private-record, suspension, and legal administration. This ADR does not activate the merge gate in any repository.
+The detailed security invariants and configuration requirements are maintained in [GitHub Contributor-Rights Enforcement](/legal/contributor-agreements/github-enforcement). The contributor-agreement process remains the canonical owner of execution, private-record, suspension, and legal administration. This ADR does not activate the merge gate in any repository.
 
 Activation requires, at minimum, a hosted fork fixture demonstrating exact-head status publication, verification of the applicable GitHub Actions event and token semantics, repository rules requiring the exact trusted status, an inventory of other authorized status publishers, verification of non-human actor paths where applicable, and a demonstrated absence of an ordinary bypass path. GitHub merge queue remains disabled for repositories relying on this version 1 gate unless an equivalent `merge_group` path is separately reviewed and hosted-tested.
 
