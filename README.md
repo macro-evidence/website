@@ -105,7 +105,7 @@ Responsive behavior is one fluid system with bounded breakpoints. The compact he
 | `/contact` | Inquiry routing |
 | `/privacy` | Website-specific data-handling orientation |
 | `/security` | Private vulnerability-reporting orientation and canonical Security Policy link |
-| `/trademarks` | Identity-use orientation and canonical Trademarks Policy link |
+| `/trademarks` | Trademarks Policy |
 | `/licensing` | Source, content, identity, and third-party licensing orientation |
 | `/brand-assets` | Official public-distribution identity assets and concise use guidance |
 | `/404` | Noindex page-not-found route |
@@ -162,7 +162,7 @@ The repository has four rights layers, as established by [decision 0003](decisio
 
 - website source/software and repository implementation documentation — [Apache License 2.0](LICENSE);
 - visitor-facing textual content — [CC BY-SA 4.0](LICENSE-CONTENT), with boundaries in [`LICENSING.md`](LICENSING.md);
-- official Macro Evidence identity assets — excluded from both blanket grants and governed as described in [`BRAND_ASSETS.md`](BRAND_ASSETS.md), the canonical [Trademarks Policy](https://github.com/macro-evidence/governance/blob/main/TRADEMARKS.md), and applicable law;
+- official Macro Evidence identity assets — excluded from both blanket grants and governed as described in [`BRAND_ASSETS.md`](BRAND_ASSETS.md), the [Trademarks Policy](https://macro-evidence.com/trademarks), and applicable law;
 - third-party material — retained under its applicable upstream terms, with relevant provenance in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 The production build exposes the corresponding first-party orientation at `/licensing` and carries the applicable license texts under `/licenses/`.

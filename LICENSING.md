@@ -18,7 +18,7 @@ The Apache-2.0 grant does not replace or override the CC BY-SA 4.0 terms for vis
 
 ## Official Macro Evidence identity assets — separately governed
 
-Official Macro Evidence identity assets are excluded from both blanket grants above. See [`BRAND_ASSETS.md`](BRAND_ASSETS.md) and the canonical [Trademarks Policy](https://github.com/macro-evidence/governance/blob/main/TRADEMARKS.md). The first-party [`/trademarks`](https://macro-evidence.com/trademarks) route provides visitor-facing orientation to that policy.
+Official Macro Evidence identity assets are excluded from both blanket grants above. See [`BRAND_ASSETS.md`](BRAND_ASSETS.md) and the [Trademarks Policy](https://macro-evidence.com/trademarks).
 
 ## Third-party material
 
