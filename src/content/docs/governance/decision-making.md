@@ -6,7 +6,7 @@ lead: "How Macro Evidence evaluates, records and approves organization-wide deci
 description: "The Macro Evidence Governance & Decision-Making Charter: decision criteria, execution model, review cadence, decision records, hierarchy and versioning."
 version: 1.0.0
 status: Active
-updated: 2026-12-02
+updated: 2026-12-05
 ---
 
 ## 1. Purpose
@@ -71,7 +71,7 @@ Governance documents have explicit precedence within their scopes.
 | Organization governance and decision-making | This document |
 | Documentation and ADR standards | [Documentation Standards](/governance/documentation-standards) |
 | Organization policies within their defined subjects | [Contribution Policy](/contribute); [Trademarks Policy](/trademarks) |
-| Approved legal instruments and their public operating process | [`legal/cla/`](https://github.com/macro-evidence/governance/tree/main/legal/cla) within the scope established by applicable policy and ADRs |
+| Approved legal instruments and their public operating process | [Contributor agreements](/legal/contributor-agreements) within the scope established by applicable policy and ADRs |
 | Repository policies and ADRs | Repository-specific governance documents and decisions |
 | Repository implementation and current runtime behavior | Repository documentation, source, configuration, and verified runtime evidence |
 
@@ -97,7 +97,8 @@ Governance documents are never silently modified.
 
 ## Changelog
 
-### 1.0.0 (2026-12-02)
+### 1.0.0 (2026-12-05)
 
 - Initial version. Re-established on the Macro Evidence website. The substance continues the earlier published version of this document.
 - Names this document as "This document" in the governance hierarchy table instead of linking to the page that contains it.
+- Links the contributor agreement documents to their website pages instead of the governance repository directory.

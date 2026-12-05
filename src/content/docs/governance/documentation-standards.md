@@ -6,7 +6,7 @@ lead: How Macro Evidence owns, writes, versions and records its documentation an
 description: "The Macro Evidence Documentation Standards: writing principles, ownership, lifecycle and versioning, decision records, formatting, naming and commit conventions."
 version: 1.0.0
 status: Active
-updated: 2026-11-28
+updated: 2026-12-05
 ---
 
 ## 1. Principle
@@ -38,7 +38,7 @@ Public documentation must also be understandable from the public record itself. 
 | Cross-cutting Architecture Decision Records (ADRs): the Governance decision series | [Governance decisions](/governance/decisions) |
 | Trademark, brand, and organizational identity policy | [Trademarks Policy](/trademarks) |
 | Organization-wide contribution participation, acceptance, and contributor-rights policy | [Contribution Policy](/contribute) |
-| Contributor-agreement legal forms, execution process, privacy notice, third-party-material process, and provenance | [`legal/cla/`](https://github.com/macro-evidence/governance/tree/main/legal/cla) |
+| Contributor-agreement legal forms, execution process, privacy notice, third-party-material process, and provenance | [Contributor agreements](/legal/contributor-agreements) |
 | Organization-wide GitHub community-health files | [`macro-evidence/.github`](https://github.com/macro-evidence/.github) |
 | Repository-specific setup, development, implementation, usage, and current runtime behavior | That repository's own documentation |
 | Public organization overview | [`.github` profile README](https://github.com/macro-evidence/.github/blob/main/profile/README.md) |
@@ -245,8 +245,9 @@ Commit guidelines:
 
 ## Changelog
 
-### 1.0.0 (2026-11-28)
+### 1.0.0 (2026-12-05)
 
 - Initial version. Re-established on the Macro Evidence website. The substance continues the earlier published version of this document.
 - Adds note blocks for accepted decisions and the form for a partial supersession (section 5.2).
 - Clarifies the version/status block and defines the last-updated date (section 4).
+- Links the contributor agreement documents to their website pages instead of the governance repository directory.

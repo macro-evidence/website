@@ -15,7 +15,7 @@ Harmony Contributor License Agreement Version 1.0 provides the contractual base.
 
 ## Decision
 
-Adopt a Harmony-based contributor-rights architecture for version 1.0.0 with bounded Macro Evidence-specific additions documented in [`legal/cla/PROVENANCE_AND_CUSTOMIZATION.md`](https://github.com/macro-evidence/governance/blob/main/legal/cla/PROVENANCE_AND_CUSTOMIZATION.md).
+Adopt a Harmony-based contributor-rights architecture for version 1.0.0 with bounded Macro Evidence-specific additions documented in [Provenance and Customization Map](/legal/contributor-agreements/provenance-and-customization).
 
 The architecture is:
 
@@ -34,7 +34,7 @@ The architecture is:
 
 The public agreement forms and the public contributor-agreement process define the operative legal and administrative details. Future changes to the substantive rights grant, outbound-license option, responsibility architecture, governing law, assignment or successor mechanism, or execution standard require renewed governance review and, where existing signatories' terms would change, a new agreement version.
 
-Operational GitHub merge enforcement is a separate governance boundary. Its security invariants, activation requirements, and fail-closed behavior are recorded in decision 0012 and [`legal/cla/GITHUB_ENFORCEMENT.md`](https://github.com/macro-evidence/governance/blob/main/legal/cla/GITHUB_ENFORCEMENT.md). This ADR does not declare that the automated merge gate is active.
+Operational GitHub merge enforcement is a separate governance boundary. Its security invariants, activation requirements, and fail-closed behavior are recorded in decision 0012 and [GitHub Contributor-Rights Enforcement](/legal/contributor-agreements/github-enforcement). This ADR does not declare that the automated merge gate is active.
 
 ## Consequences
 
