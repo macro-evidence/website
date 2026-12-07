@@ -1,12 +1,12 @@
 ---
 kind: policy
-title: "Macro Evidence CLA - Provenance and Customization Map"
+title: "Macro Evidence CLA Provenance and Customization Map"
 kicker: "Contributor agreements"
 lead: "The upstream source of the contributor agreements and how Macro Evidence customized them."
 description: "The Macro Evidence CLA Provenance and Customization Map: the Harmony source, the selection of terms and the customization map."
-version: 1.0.0
+version: 1.0.1
 status: Active
-updated: 2026-09-24
+updated: 2026-12-08
 ---
 
 This document records the source, selection, and purpose of the Macro Evidence ICLA/ECLA customization surface. It is intended to make the legal instrument auditable and to prevent future edits from drifting into unexplained bespoke contract language.
@@ -127,6 +127,11 @@ Future edits to the substantive rights grant, Covered Project scope, representat
 Operational improvements to secure storage, GitHub status-check plumbing, or signing-provider implementation do not by themselves require a new CLA version if they do not alter the legal terms or the evidence of assent required by the approved process.
 
 ## Changelog
+
+### 1.0.1 (2026-12-08)
+
+- PATCH — editorial; the document title no longer carries a separator.
+- No requirement, definition, obligation or rule of this document changed.
 
 ### 1.0.0 (2026-09-24)
 

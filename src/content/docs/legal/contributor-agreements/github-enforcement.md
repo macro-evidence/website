@@ -1,12 +1,12 @@
 ---
 kind: policy
-title: "Macro Evidence - GitHub Contributor-Rights Enforcement"
+title: "Macro Evidence GitHub Contributor-Rights Enforcement"
 kicker: "Contributor agreements"
 lead: "The security rules for the GitHub merge gate that checks contributor-rights coverage."
 description: "The Macro Evidence GitHub Contributor-Rights Enforcement document: security invariants, token domains, caller requirements, suspension and key rotation."
-version: 1.0.1
+version: 1.0.2
 status: Active
-updated: 2026-09-30
+updated: 2026-12-08
 ---
 
 This document specifies the security invariants for GitHub merge enforcement. It does not replace the contributor agreement, Contribution Policy, or private contributor-rights register.
@@ -102,6 +102,11 @@ Key rotation changes only derived automation data and does not amend or invalida
 The v1 configuration-list design is intentionally small-scale. Before token volume approaches platform limits, annual account revalidation becomes operationally fragile, or merge-time current-state guarantees become materially weaker than a service can provide, migrate to a private first-party lookup service or narrowly scoped GitHub App. The private contributor-rights register remains the administrative source of current coverage state through that migration, while executed agreements remain authoritative for the contractual rights they grant.
 
 ## Changelog
+
+### 1.0.2 (2026-12-08)
+
+- PATCH — editorial; the document title no longer carries a separator.
+- No requirement, definition, obligation or rule of this document changed.
 
 ### 1.0.1 (2026-09-30)
 
