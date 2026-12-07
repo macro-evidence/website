@@ -28,6 +28,6 @@ Public reference files do not contain executed signatures, private residence/ent
 
 ## Licensing
 
-The ICLA and ECLA are adapted from Harmony Contributor License Agreement Version 1.0 templates and retain an explicit Creative Commons Attribution 3.0 Unported provenance/licensing boundary. See the forms' provenance notice and the repository-level [`LICENSING.md`](https://github.com/macro-evidence/website/blob/main/LICENSING.md).
+The ICLA and ECLA are adapted from Harmony Contributor License Agreement Version 1.0 templates and retain an explicit Creative Commons Attribution 3.0 Unported provenance/licensing boundary. See the forms' provenance notice and the repository-level [`LICENSING.md`](https://github.com/macro-evidence/website/blob/main/LICENSING.md) on GitHub.
 
 Other Macro Evidence-authored documents on this page follow the CC BY-SA 4.0 default for visitor-facing text unless `LICENSING.md` states otherwise.
