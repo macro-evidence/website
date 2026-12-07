@@ -6,7 +6,7 @@ lead: How Macro Evidence owns, writes, versions and records its documentation an
 description: "The Macro Evidence Documentation Standards: writing principles, ownership, lifecycle and versioning, decision records, formatting, naming and commit conventions."
 version: 1.0.0
 status: Active
-updated: 2026-12-05
+updated: 2026-12-08
 ---
 
 ## 1. Principle
@@ -243,11 +243,14 @@ Commit guidelines:
 - present-tense descriptions; and
 - no unrelated changes combined only for convenience.
 
+A commit body, where one is used, is a list of bullets. Each bullet starts with a capital letter, is in the present tense and ends with a full stop. The subject line stays lowercase after the type and any scope.
+
 ## Changelog
 
-### 1.0.0 (2026-12-05)
+### 1.0.0 (2026-12-08)
 
 - Initial version. Re-established on the Macro Evidence website. The substance continues the earlier published version of this document.
 - Adds note blocks for accepted decisions and the form for a partial supersession (section 5.2).
 - Clarifies the version/status block and defines the last-updated date (section 4).
 - Links the contributor agreement documents to their website pages instead of the governance repository directory.
+- Adds the rule for commit body bullets to section 9.
