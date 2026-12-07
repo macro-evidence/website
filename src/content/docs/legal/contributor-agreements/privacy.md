@@ -1,12 +1,12 @@
 ---
 kind: policy
-title: "Macro Evidence - Contributor Agreement Privacy Notice"
+title: "Macro Evidence Contributor Agreement Privacy Notice"
 kicker: "Contributor agreements"
 lead: "How Macro Evidence treats contributor-agreement records."
 description: "The Macro Evidence Contributor Agreement Privacy Notice: the privacy treatment of contributor-rights and agreement records."
-version: 1.0.0
+version: 1.0.1
 status: Active
-updated: 2026-09-24
+updated: 2026-12-08
 ---
 
 Macro Evidence treats contributor-agreement records as private legal and administrative records. For contributor-agreement version 1.0.0, these records are administered by the present contracting party identified in the applicable agreement forms under the Macro Evidence project identity. This notice describes the information handled for contributor-agreement execution and merge verification.
@@ -66,6 +66,11 @@ For a copy of an executed agreement, correction of administrative information, a
 The public contact route does not require a contributor to publish private identity, address, signature, or agreement material. Sensitive supporting information should be exchanged only through the designated private legal process.
 
 ## Changelog
+
+### 1.0.1 (2026-12-08)
+
+- PATCH — editorial; the document title no longer carries a separator.
+- No requirement, definition, obligation or rule of this document changed.
 
 ### 1.0.0 (2026-09-24)
 

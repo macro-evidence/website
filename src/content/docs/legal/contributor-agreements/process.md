@@ -1,12 +1,12 @@
 ---
 kind: policy
-title: "Macro Evidence - Contributor Agreement Process"
+title: "Macro Evidence Contributor Agreement Process"
 kicker: "Contributor agreements"
 lead: "How contributor-rights coverage is established, recorded and checked before a contribution is merged."
 description: "The Macro Evidence Contributor Agreement Process: coverage, identity and account binding, execution, private records, suspension, versioning and merge enforcement."
-version: 1.0.1
+version: 1.0.2
 status: Active
-updated: 2026-10-25
+updated: 2026-12-08
 ---
 
 Macro Evidence welcomes external proposals and reviews them on their merits. Covered external copyrightable Contributions are not merged until the required contributor-rights basis is verified. No single signal—an account, signature, automation result, authorship claim, or provenance statement—is treated as conclusive by itself; the agreement, private records, public declarations, technical gate, and human review provide independent controls.
@@ -174,6 +174,11 @@ Macro Evidence may decline a Contribution when the rights, provenance, security,
 Questions about agreement execution, entity authority, account binding, coverage suspension, record correction, or a copy of an executed agreement may be sent privately to [legal@macro-evidence.com](mailto:legal@macro-evidence.com).
 
 ## Changelog
+
+### 1.0.2 (2026-12-08)
+
+- PATCH — editorial; the document title no longer carries a separator.
+- No requirement, definition, obligation or rule of this document changed.
 
 ### 1.0.1 (2026-10-25)
 

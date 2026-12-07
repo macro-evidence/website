@@ -1,12 +1,12 @@
 ---
 kind: policy
-title: "Macro Evidence - Third-Party Material Process"
+title: "Macro Evidence Third-Party Material Process"
 kicker: "Contributor agreements"
 lead: "How Macro Evidence reviews material that a contributor does not own."
 description: "The Macro Evidence Third-Party Material Process: provenance and rights review for non-owned, restricted or generated material."
-version: 1.0.0
+version: 1.0.1
 status: Active
-updated: 2026-09-24
+updated: 2026-12-08
 ---
 
 A contributor agreement can grant only rights the applicable rights holder owns, controls, or is authorized to grant. This process applies when a proposed Contribution contains or depends on material whose rights or provenance are not entirely the contributor's own.
@@ -96,6 +96,11 @@ Material conspicuously designated `Not a Contribution` at the time it is submitt
 If a contributor or entity later learns that previously supplied provenance, authorization, restriction, identity, or contribution-account information was materially inaccurate, notify [legal@macro-evidence.com](mailto:legal@macro-evidence.com) promptly. Macro Evidence may suspend merge clearance, remove or replace affected material, preserve evidence, or take other reasonable steps while the issue is resolved.
 
 ## Changelog
+
+### 1.0.1 (2026-12-08)
+
+- PATCH — editorial; the document title no longer carries a separator.
+- No requirement, definition, obligation or rule of this document changed.
 
 ### 1.0.0 (2026-09-24)
 
