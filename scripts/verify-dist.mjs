@@ -557,6 +557,17 @@ if (
   );
 }
 
+const ccBy3LicensePath = join(dist, 'licenses', 'cc-by-3.0.txt');
+await mustExist(ccBy3LicensePath, 'licenses/cc-by-3.0.txt');
+if (
+  (await readFile(ccBy3LicensePath, 'utf8')) !==
+  (await readFile(join(root, 'LICENSE-CC-BY-3.0'), 'utf8'))
+) {
+  throw new Error(
+    'Built CC BY 3.0 license text must match LICENSE-CC-BY-3.0 exactly.',
+  );
+}
+
 const interLicensePath = join(dist, 'licenses', 'inter-OFL-1.1.txt');
 await mustExist(interLicensePath, 'licenses/inter-OFL-1.1.txt');
 const interLicense = await readFile(interLicensePath, 'utf8');

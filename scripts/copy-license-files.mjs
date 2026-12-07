@@ -7,8 +7,18 @@ const distLicenses = join(root, 'dist', 'licenses');
 
 const apacheSource = join(root, 'LICENSE');
 const ccSource = join(root, 'LICENSE-CONTENT');
+const ccBy3Source = join(root, 'LICENSE-CC-BY-3.0');
 const apacheTarget = join(distLicenses, 'apache-2.0.txt');
 const ccTarget = join(distLicenses, 'cc-by-sa-4.0.txt');
+const ccBy3Target = join(distLicenses, 'cc-by-3.0.txt');
+
+const ccBy3License = await readFile(ccBy3Source, 'utf8');
+if (
+  !ccBy3License.includes('Creative Commons Legal Code') ||
+  !ccBy3License.includes('Attribution 3.0 Unported')
+) {
+  throw new Error('Unexpected root CC BY 3.0 license text.');
+}
 
 const packageRoot = join(root, 'node_modules', '@fontsource-variable', 'inter');
 const packageManifestPath = join(packageRoot, 'package.json');
@@ -73,6 +83,7 @@ const interNotice = `Inter\n\nPackage: @fontsource-variable/inter@5.3.0\nUpstrea
 await mkdir(distLicenses, { recursive: true });
 await copyFile(apacheSource, apacheTarget);
 await copyFile(ccSource, ccTarget);
+await copyFile(ccBy3Source, ccBy3Target);
 await copyFile(interLicensePath, interLicenseTarget);
 await writeFile(interNoticeTarget, interNotice, 'utf8');
 console.log(

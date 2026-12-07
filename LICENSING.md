@@ -39,4 +39,4 @@ Third-party dependencies and other third-party material retain their own license
 
 The website uses `@fontsource-variable/inter@5.3.0` at build time to emit a first-party-served Inter webfont. Inter remains third-party font software under the SIL Open Font License 1.1 and is not covered by either the repository's Apache-2.0 grant or the visitor-content CC BY-SA 4.0 grant. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-The public `/licensing` route provides a visitor-facing orientation to these categories and exposes the applicable license texts under `/licenses/`. The CC BY 3.0 text for the contributor-agreement reference forms is not copied under `/licenses/`. Each form carries its own attribution and provenance notice.
+The public `/licensing` route provides a visitor-facing orientation to these categories and exposes the applicable license texts under `/licenses/`. The CC BY 3.0 text for the contributor-agreement reference forms is copied under `/licenses/` from [`LICENSE-CC-BY-3.0`](LICENSE-CC-BY-3.0). Each form also carries its own attribution and provenance notice.
