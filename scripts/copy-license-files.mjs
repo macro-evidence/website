@@ -6,7 +6,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const distLicenses = join(root, 'dist', 'licenses');
 
 const apacheSource = join(root, 'LICENSE');
-const ccSource = join(root, 'LICENSE-CONTENT');
+const ccSource = join(root, 'LICENSE-CC-BY-SA-4.0');
 const ccBy3Source = join(root, 'LICENSE-CC-BY-3.0');
 const apacheTarget = join(distLicenses, 'apache-2.0.txt');
 const ccTarget = join(distLicenses, 'cc-by-sa-4.0.txt');

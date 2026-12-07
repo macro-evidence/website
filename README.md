@@ -161,7 +161,7 @@ The website's `/security` route is visitor-facing orientation, not a canonical p
 The repository has four rights layers, as established by [decision 0003](decisions/0003-separate-source-content-identity-and-third-party-rights.md):
 
 - website source/software and repository implementation documentation — [Apache License 2.0](LICENSE);
-- visitor-facing textual content — [CC BY-SA 4.0](LICENSE-CONTENT), with boundaries in [`LICENSING.md`](LICENSING.md);
+- visitor-facing textual content — [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0), with boundaries in [`LICENSING.md`](LICENSING.md);
 - official Macro Evidence identity assets — excluded from both blanket grants and governed as described in [`BRAND_ASSETS.md`](BRAND_ASSETS.md), the [Trademarks Policy](https://macro-evidence.com/trademarks), and applicable law;
 - third-party material — retained under its applicable upstream terms, with relevant provenance in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 

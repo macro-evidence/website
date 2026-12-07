@@ -5,6 +5,8 @@
 
 > [!NOTE]
 > [Governance decision 0013](https://macro-evidence.com/governance/decisions/0013-consolidate-governance-publication-into-the-website-repository) makes this repository the canonical source of Macro Evidence's public governance content and publishes that content as first-party pages. The sentence of the Decision section that begins "Canonical governance, policy, contribution, and security records are not republished" applies to records that remain owned by another repository.
+>
+> The file `LICENSE-CONTENT` named in the Decision section is now `LICENSE-CC-BY-SA-4.0`.
 
 ## Context
 
