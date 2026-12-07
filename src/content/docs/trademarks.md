@@ -6,7 +6,7 @@ lead: "How the names, marks and visual identity of Macro Evidence may and may no
 description: "The Macro Evidence Trademarks Policy: claimed marks, permitted and restricted uses, fork and derivative rules, visual identity, registration status and enforcement approach."
 version: 1.0.0
 status: Active
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
 ## 1. Purpose & Guiding Principle
@@ -111,7 +111,7 @@ Macro Evidence's current visual identity, including its standalone mark, wordmar
 
 This policy covers the official artwork Macro Evidence uses as its organizational identity. It does not extend a trademark claim to third-party fonts, generic interface icons, or other third-party components that may appear in design or implementation materials; those components remain governed by their own terms.
 
-Macro Evidence publishes current first-party identity files at [`macro-evidence.com/brand-assets`](https://macro-evidence.com/brand-assets). Public availability of official artwork does not grant permission to adopt Macro Evidence's names, marks, or visual identity as another project's identity. Factual and nominative use remains governed by §4, while forks and independent projects remain subject to §§5–6.
+Macro Evidence publishes current first-party identity files on the [Brand assets](/brand-assets) page. Public availability of official artwork does not grant permission to adopt Macro Evidence's names, marks, or visual identity as another project's identity. Factual and nominative use remains governed by §4, while forks and independent projects remain subject to §§5–6.
 
 ## 8. Registration Status
 
@@ -141,7 +141,8 @@ This document is Macro Evidence's trademark policy, not a substitute for legal a
 
 ## Changelog
 
-### 1.0.0 (2026-12-05)
+### 1.0.0 (2026-12-07)
 
 - Initial version. Re-established on the Macro Evidence website. The substance continues the earlier published version of this document.
 - Corrects a grammar error in section 1: the sentence that began "Where additional licensing terms apply, they are governed separately from this trademark policy does not by itself revoke rights" is now two sentences. No trademark permission, restriction, mark inventory or registration-status rule changed.
+- Names the Brand assets page in section 7 and links it within the website instead of giving the full web address. No trademark permission, restriction, mark inventory or registration-status rule changed.
