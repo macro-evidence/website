@@ -4,7 +4,7 @@ The Macro Evidence website repository contains four rights categories: website s
 
 ## Visitor-facing textual content — CC BY-SA 4.0
 
-Unless specifically identified otherwise, the human-readable institutional prose rendered to visitors by the website is licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**. The complete license text is in [`LICENSE-CONTENT`](LICENSE-CONTENT).
+Unless specifically identified otherwise, the human-readable institutional prose rendered to visitors by the website is licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**. The complete license text is in [`LICENSE-CC-BY-SA-4.0`](LICENSE-CC-BY-SA-4.0).
 
 This scope includes page copy, headings, descriptive metadata, and other authored prose embedded in Astro templates. Where an Astro source file contains both program/source code and rendered prose, the prose is covered by CC BY-SA 4.0 while the surrounding source code remains covered by Apache-2.0 as described below.
 

@@ -44,7 +44,7 @@ const requiredFiles = [
   'LICENSING.md',
   'THIRD_PARTY_NOTICES.md',
   'LICENSE',
-  'LICENSE-CONTENT',
+  'LICENSE-CC-BY-SA-4.0',
   'LICENSE-CC-BY-3.0',
   '.npmrc',
   '.nvmrc',
@@ -336,7 +336,7 @@ const licenseCopyScript = await readFile(
 );
 for (const required of [
   "join(root, 'LICENSE')",
-  "join(root, 'LICENSE-CONTENT')",
+  "join(root, 'LICENSE-CC-BY-SA-4.0')",
   "join(root, 'LICENSE-CC-BY-3.0')",
   "distLicenses, 'apache-2.0.txt'",
   "distLicenses, 'cc-by-sa-4.0.txt'",

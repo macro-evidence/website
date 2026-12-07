@@ -550,10 +550,10 @@ const ccLicensePath = join(dist, 'licenses', 'cc-by-sa-4.0.txt');
 await mustExist(ccLicensePath, 'licenses/cc-by-sa-4.0.txt');
 if (
   (await readFile(ccLicensePath, 'utf8')) !==
-  (await readFile(join(root, 'LICENSE-CONTENT'), 'utf8'))
+  (await readFile(join(root, 'LICENSE-CC-BY-SA-4.0'), 'utf8'))
 ) {
   throw new Error(
-    'Built CC BY-SA 4.0 license text must match LICENSE-CONTENT exactly.',
+    'Built CC BY-SA 4.0 license text must match LICENSE-CC-BY-SA-4.0 exactly.',
   );
 }
 
