@@ -62,6 +62,7 @@ const baseRoutes = [
   '/code-of-conduct',
   '/contact',
   '/contribute',
+  '/contribute/guide',
   '/governance',
   '/governance/organization-charter',
   '/governance/documentation-standards',

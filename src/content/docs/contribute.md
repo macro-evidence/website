@@ -6,7 +6,7 @@ lead: "How Macro Evidence receives, reviews and accepts contributions, and how c
 description: "The Macro Evidence Contribution Policy: open participation, selective acceptance, contributor rights, third-party material, process, stewardship and questions."
 version: 1.0.0
 status: Active
-updated: 2026-12-05
+updated: 2026-12-08
 ---
 
 ## 1. Purpose
@@ -83,6 +83,8 @@ Macro Evidence may request additional identity, authority, rights, provenance, o
 
 ## 6. Contribution process
 
+The [Contribution guide](/contribute/guide) explains how to report a problem or propose a change.
+
 The organization-wide GitHub contribution guide is maintained in [`macro-evidence/.github`](https://github.com/macro-evidence/.github/blob/main/CONTRIBUTING.md).
 
 Repository-specific setup, development, testing, data, architecture, and verification instructions belong to the affected repository. For substantial changes, contributors should discuss scope before investing significant implementation effort when the repository guidance asks them to do so.
@@ -107,7 +109,8 @@ For contributor-agreement execution, entity authority, licensing administration,
 
 ## Changelog
 
-### 1.0.0 (2026-12-05)
+### 1.0.0 (2026-12-08)
 
 - Initial version. Re-established on the Macro Evidence website. The substance continues the earlier published version of this document.
 - Directs readers to the website pages for the Contributor Agreement Process, the Third-Party Material Process, the contributor agreement documents and the Code of Conduct instead of repository paths.
+- Adds a link to the Contribution guide in section 6.
