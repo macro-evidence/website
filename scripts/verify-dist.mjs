@@ -454,13 +454,21 @@ for (const [route, html] of routeHtml) {
 const securityHtml = routeHtml.get('/security');
 if (!securityHtml)
   throw new Error('Security route is missing from built output.');
-for (const required of [
-  'href="mailto:security@macro-evidence.com"',
-  'href="https://github.com/macro-evidence/.github/blob/main/SECURITY.md"',
+if (!securityHtml.includes('href="mailto:security@macro-evidence.com"')) {
+  throw new Error(
+    'Built Security route missing required reporting destination: mailto:security@macro-evidence.com',
+  );
+}
+for (const heading of [
+  'Report privately',
+  'What to include',
+  'Protect sensitive material',
+  'Scope',
+  'Response and disclosure',
 ]) {
-  if (!securityHtml.includes(required)) {
+  if (!securityHtml.includes(`>${heading}</h2>`)) {
     throw new Error(
-      `Built Security route missing required reporting destination: ${required}`,
+      `Built Security route missing required policy section: ${heading}`,
     );
   }
 }
