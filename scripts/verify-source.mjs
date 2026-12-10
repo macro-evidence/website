@@ -405,6 +405,16 @@ if (packageJson.devDependencies?.['markdownlint-cli'] !== '0.50.1')
   throw new Error(
     'Markdown lint dependency must remain exactly pinned to markdownlint-cli@0.50.1.',
   );
+// astro reaches css-what through svgo and css-select, which declare css-what
+// ^7.0.0. Advisories GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, and
+// GHSA-9j36-46c5-8qff affect css-what 2.0.0 up to 8.0.0. A top-level override
+// is required because an override scoped to astro or svgo leaves the copy
+// that css-select uses unpatched. Remove it when astro resolves css-what 8.1.0
+// or later without it.
+if (packageJson.overrides?.['css-what'] !== '8.1.0')
+  throw new Error(
+    'The reviewed css-what security override must remain pinned to 8.1.0.',
+  );
 // markdownlint-cli reaches katex through micromark-extension-math, which
 // declares katex ^0.16.0. Advisory GHSA-238p-pmpm-9mq7 affects katex 0.11.0
 // up to 0.18.1, so the override is the only way out of the affected range.
