@@ -787,16 +787,31 @@ for (const id of Object.keys(docKinds))
     `src/content/docs/${id}.md`,
   );
 
-// Markdown documents: no import or export lines outside code blocks, and the
-// Markdown processor keeps the settings that leave the text exact.
+// Markdown documents: no import or export lines and none of the forbidden
+// patterns below outside fenced code blocks, and the Markdown processor keeps
+// the settings that leave the text exact. A document that must show a pattern
+// literally puts it in a fenced code block.
+const forbiddenInDocuments = [
+  [/http:\/\//i, 'an insecure http:// address; use https://'],
+  [
+    /\]\(\s*(?:javascript|vbscript|data):|<(?:javascript|vbscript|data):/i,
+    'a link with a script or data scheme',
+  ],
+  [/\]\(\s*#?\s*\)/, 'a link with an empty target'],
+];
 for (const path of repoFiles) {
   const rel = relative(root, path).replaceAll('\\', '/');
   if (!rel.startsWith('src/content/docs/') || !rel.endsWith('.md')) continue;
   let inFence = false;
-  for (const line of (await readFile(path, 'utf8')).split(/\r?\n/)) {
+  const lines = (await readFile(path, 'utf8')).split(/\r?\n/);
+  for (const [index, line] of lines.entries()) {
     if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
-    if (!inFence && /^(import|export)\s/.test(line))
+    if (inFence) continue;
+    if (/^(import|export)\s/.test(line))
       throw new Error(`${rel} must not contain import or export lines.`);
+    for (const [pattern, description] of forbiddenInDocuments)
+      if (pattern.test(line))
+        throw new Error(`${rel}:${index + 1} contains ${description}.`);
   }
 }
 for (const name of ['@astrojs/markdown-satteri', 'satteri'])
