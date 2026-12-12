@@ -6,11 +6,11 @@ The Macro Evidence website repository contains four rights categories: website s
 
 Unless specifically identified otherwise, the human-readable institutional prose rendered to visitors by the website is licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**. The complete license text is in [`LICENSE-CC-BY-SA-4.0`](LICENSE-CC-BY-SA-4.0).
 
-This scope includes page copy, headings, descriptive metadata, and other authored prose embedded in Astro templates. Where an Astro source file contains both program/source code and rendered prose, the prose is covered by CC BY-SA 4.0 while the surrounding source code remains covered by Apache-2.0 as described below.
+This scope includes page copy, headings, descriptive metadata, other authored prose embedded in Astro templates, and the text of the Markdown documents in `src/content/docs` (the governance, policy and legal documents published on the website). Where an Astro source file contains both program/source code and rendered prose, the prose is covered by CC BY-SA 4.0 while the surrounding source code remains covered by Apache-2.0 as described below.
 
 The Individual and Entity Contributor License Agreement reference forms are identified otherwise. They are covered by the file-level exception in the next section.
 
-Some website-owned orientation summarizes or adapts public Macro Evidence governance, contribution, security, or policy material. The website does not maintain synchronized copies of those canonical records. Relevant pages link to the owning public repository when the complete current record is needed.
+The governance, contribution, trademark, conduct and legal documents published on the website are written and maintained in this repository, and the website pages are their canonical text. Website-owned orientation pages that summarize those documents link to the document that holds the full text. Records that another repository owns, such as the community-health files in `macro-evidence/.github` and the documentation of Macro Data Observatory, stay in that repository under its own terms. This repository does not mirror them.
 
 ## Harmony-derived contributor-agreement forms — CC BY 3.0
 

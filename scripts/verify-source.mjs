@@ -150,9 +150,11 @@ for (const [label, pattern] of forbiddenSource) {
     throw new Error(`Forbidden source pattern found: ${label}`);
 }
 
-// Canonical public records remain at their owning repositories. GitHub-destination
-// disclosure is a visitor-facing editorial/interface requirement; verification does not
-// encode ordinary link-label wording as repository policy.
+// Governance, policy and legal documents are canonical on the website
+// (Governance decision 0013). Records that another repository owns stay there.
+// GitHub-destination disclosure is a visitor-facing editorial/interface
+// requirement; verification does not encode ordinary link-label wording as
+// repository policy.
 
 // Persistent browser state is intentionally limited to the first-party theme helper.
 for (const { path, text } of sourceTexts) {
@@ -614,7 +616,7 @@ for (const required of [
   'https://macro-evidence.com/governance/decisions',
   'https://macro-evidence.com/contribute',
   'https://macro-evidence.com/trademarks',
-  'https://github.com/macro-evidence/.github/blob/main/SECURITY.md',
+  'https://macro-evidence.com/security',
   'https://github.com/macro-evidence/macro-data-observatory',
   'https://github.com/macro-evidence',
   'https://www.linkedin.com/company/macro-evidence',

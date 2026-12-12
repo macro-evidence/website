@@ -6,22 +6,33 @@ Source for the Macro Evidence organization website at [macro-evidence.com](https
 
 ## Purpose and scope
 
-This repository owns the first-party organization website: routes, components, styling, static assets, build and deployment configuration, verification tooling, and website-owned visitor copy. The durable repository boundary is recorded in [decision 0001](decisions/0001-first-party-organization-website-boundary.md).
+This repository owns the first-party organization website: routes, components, styling, static assets, build and deployment configuration, verification tooling, and website-owned visitor copy. It is also the canonical source of the organization's public governance, policy, conduct and legal documents, which are written here as Markdown and published as pages. The original repository boundary is recorded in [decision 0001](decisions/0001-first-party-organization-website-boundary.md). [Governance decision 0013](https://macro-evidence.com/governance/decisions/0013-consolidate-governance-publication-into-the-website-repository) extended it to those documents.
 
 [Macro Data Observatory (MDO)](https://github.com/macro-evidence/macro-data-observatory) is a separate product surface. Until a first-party MDO product site is deployed and verified, the organization website routes visitors to MDO's public GitHub repository without duplicating volatile product documentation, provider inventories, APIs, catalogue behavior, or future product interfaces.
 
-Organization-wide governance, policy, contribution, security, and cross-cutting decision records remain with their canonical repositories. This repository owns website-specific implementation and visitor orientation, not a second copy of those records.
+Records that another repository owns stay there. [`macro-evidence/.github`](https://github.com/macro-evidence/.github) holds the organization-wide GitHub community-health files: issue forms, the pull-request template, the organization profile, a copy of the Code of Conduct, and short files that point to this website. [Macro Data Observatory](https://github.com/macro-evidence/macro-data-observatory) holds its own technical documentation and decisions. The website links to those records and does not mirror them. The build, CI and serving never fetch another Macro Evidence repository.
+
+| Subject | Where it lives |
+| --- | --- |
+| Governance, policy, conduct and legal documents | `src/content/docs`, published at their own addresses |
+| Governance decisions (the organization-wide series) | `src/content/docs/governance/decisions`, indexed at `/governance/decisions` |
+| Website decisions (the website series) | `decisions/`, indexed in [`decisions/README.md`](decisions/README.md) |
+| Interface pages and website-owned visitor copy | `src/pages` |
+| GitHub community-health defaults | `macro-evidence/.github` |
+| Product documentation | The product's own repository |
 
 ## Repository structure
 
 ```text
 .github/             Dependency-maintenance and verification workflows
-decisions/           Repository-specific architecture decision records
+decisions/           Website decision records (the website series)
 public/              Static resources, security metadata, identity assets, and theme helper
-scripts/             Verification and license-publication tooling
+scripts/             Verification, Markdown plugin, and license-publication tooling
 src/components/      Shared Astro components
+src/content/docs/    Normative documents, written as Markdown
+src/content.config.ts  Schema of the document collection
 src/layouts/         Shared page shell
-src/pages/           Website routes
+src/pages/           Interface pages and the route that renders the documents
 src/styles/          Global CSS modules by responsibility
 ```
 
@@ -35,6 +46,8 @@ The supported runtime baseline is:
 - npm **12.2.3** exactly
 
 Direct framework, compiler, build, and other package dependencies are exact-pinned in [`package.json`](package.json); [`package-lock.json`](package-lock.json) is the authoritative resolved dependency graph. Use `npm ci` for a clean reproducible install rather than independently selecting dependency versions. npm dependency install scripts are deny-by-default; reviewed exceptions are declared in `package.json`.
+
+The Markdown processor (`satteri` with `@astrojs/markdown-satteri`) is exact-pinned and pre-1.0. A change of processor or processor version must leave the published text of every document unchanged ([Governance decision 0014](https://macro-evidence.com/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository)).
 
 The build emits Inter as a first-party static webfont. Its exact package identity, license, integrity, and upstream attribution are recorded in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md); visitors do not contact a third-party font host.
 
@@ -81,7 +94,7 @@ The site is statically generated and intentionally low-data. Repository code con
 
 The Content Security Policy permits the required first-party static resources while keeping remote font origins, frames, forms, unexpected connections, and unsafe inline/eval execution disabled.
 
-Canonical source repositories are navigation destinations only, not build or runtime dependencies. The website does not maintain synchronized copies of canonical governance, contribution, security, or other policy records; that ownership boundary is recorded in [decision 0005](decisions/0005-keep-canonical-records-in-their-owning-repositories.md).
+Other repositories are navigation destinations only, not build or runtime dependencies. The documents in `src/content/docs` are the canonical text, not copies of text kept elsewhere, and the website keeps no synchronized copy of a record that another repository owns. [Website decision 0005](decisions/0005-keep-canonical-records-in-their-owning-repositories.md), which first set that boundary, is superseded by Governance decision 0013 for the governance content named above.
 
 The site publishes `/llms.txt` as a concise machine-oriented index of public first-party sources and declares it with `rel="describedby"`. This is a discovery aid, not a replacement for canonical records, search-engine metadata, or crawler controls. Schema.org `Organization` and `WebSite` metadata remain CSP-compatible microdata rather than inline JSON-LD so the strict no-inline-script boundary is preserved.
 
@@ -93,22 +106,31 @@ Responsive behavior is one fluid system with bounded breakpoints. The compact he
 
 ## Routes
 
-| Route | Role |
-| --- | --- |
-| `/` | Organization proposition, working principles, MDO relationship, public record, and participation |
-| `/software` | Software portfolio boundary and MDO relationship |
-| `/principles` | Engineering and decision principles |
-| `/about` | Mission, vision, identity, and stewardship posture |
-| `/governance` | First-party governance orientation and explicit links to canonical public records |
-| `/contribute` | Contribution Policy |
-| `/sponsor` | Sponsorship purpose and independence boundary |
-| `/contact` | Inquiry routing |
-| `/privacy` | Website-specific data-handling orientation |
-| `/security` | Private vulnerability-reporting orientation and canonical Security Policy link |
-| `/trademarks` | Trademarks Policy |
-| `/licensing` | Source, content, identity, and third-party licensing orientation |
-| `/brand-assets` | Official public-distribution identity assets and concise use guidance |
-| `/404` | Noindex page-not-found route |
+Interface pages are Astro pages in `src/pages`. Documents are Markdown files in `src/content/docs`; one route, `src/pages/[...slug].astro`, renders all of them.
+
+| Route | Form | Role |
+| --- | --- | --- |
+| `/` | Page | Organization proposition, working principles, MDO relationship, public record, and participation |
+| `/software` | Page | Software portfolio boundary and MDO relationship |
+| `/principles` | Page | Engineering and decision principles |
+| `/about` | Page | Mission, vision, identity, and stewardship posture |
+| `/governance` | Page | Governance orientation and map of the governance records |
+| `/governance/decisions` | Page | Index of the Governance decision series |
+| `/contact` | Page | Inquiry routing |
+| `/sponsor` | Page | Sponsorship purpose and independence boundary |
+| `/privacy` | Page | Website-specific data-handling orientation |
+| `/security` | Page | Security Policy: private reporting, what to include, scope, response and disclosure |
+| `/licensing` | Page | Source, content, identity, and third-party licensing orientation |
+| `/brand-assets` | Page | Official public-distribution identity assets and concise use guidance |
+| `/404` | Page | Noindex page-not-found route |
+| `/governance/organization-charter`, `/governance/decision-making`, `/governance/documentation-standards` | Policy document | Organization & Platform Charter, Governance & Decision-Making Charter, Documentation Standards |
+| `/governance/decisions/NNNN-title` | Decision document | One page for each Governance decision |
+| `/contribute` | Policy document | Contribution Policy |
+| `/contribute/guide` | Plain document | Contribution guide |
+| `/trademarks` | Policy document | Trademarks Policy |
+| `/code-of-conduct` | Plain document | Code of Conduct |
+| `/legal/contributor-agreements` | Plain document | Index of the contributor agreement documents |
+| `/legal/contributor-agreements/NAME` | Policy document | One page for each agreement form or related document |
 
 ## Interface conventions
 
@@ -121,6 +143,52 @@ Responsive behavior is one fluid system with bounded breakpoints. The compact he
 - Disclosure chevrons point toward the revealed content; theme choices use a checkmark to identify the stored preference.
 - `System`, `Light`, and `Dark` are peer choices and use one shared option geometry in compact and footer theme controls; their surrounding disclosure/popover containers may differ by role.
 - Primary and secondary actions use fill/border treatment rather than positional motion as the hover-state cue.
+
+## Authoring documents
+
+A normative document is one plain Markdown file with validated frontmatter, in the `docs` content collection ([Governance decision 0014](https://macro-evidence.com/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository)). Every address has exactly one form, a document or an Astro page. The build fails when both exist.
+
+### Where a document lives
+
+The path under `src/content/docs` is the address. `src/content/docs/trademarks.md` is `/trademarks`. A file named `index.md` is the address of its folder: `src/content/docs/legal/contributor-agreements/index.md` is `/legal/contributor-agreements`.
+
+### Kinds
+
+The `kind` field decides the other fields and the status block that the page shows. The build fails when a field is missing, unknown, or invalid. [`src/content.config.ts`](src/content.config.ts) is the schema.
+
+| Kind | Use | Fields besides `kind` |
+| --- | --- | --- |
+| `policy` | A versioned document with a status and a changelog | `title`, `kicker`, `lead`, `description`, `version` (`MAJOR.MINOR.PATCH`), `status` (`Active`, `Draft` or `Superseded`), `updated` (a date), and optional `statusNote` |
+| `plain` | A document with no status block | `title`, `kicker`, `lead`, `description` |
+| `decision` | A Governance decision | `title`, `status` (`Accepted` or `Superseded`), `date` (Accepted only), and `supersededBy` or `supersededInPartBy` |
+
+### Status forms
+
+- A `policy` document shows its version, status and last-updated date. `statusNote` carries a mark such as "Public reference form; not itself an executed agreement". The source check requires a published policy to be `Active`, and its `version` and `updated` to equal the first entry of its `## Changelog`.
+- A Governance decision takes its number from the file name `NNNN-short-title.md`. An `Accepted` decision states its acceptance date. A `Superseded` decision names `supersededBy` and has no date. A decision that is superseded in part stays `Accepted`, names `supersededInPartBy`, and carries one note block directly after the lifecycle lines that links to the later decision. The lifecycle rules are in [Documentation Standards §5.2](https://macro-evidence.com/governance/documentation-standards).
+
+### Writing rules
+
+- A document contains no raw HTML, JSX, imports, or exports. The build rejects them.
+- The only alert is the `> [!NOTE]` block, which the page shows as a note.
+- Link to another document by its address, for example `/contribute`.
+
+### Add a document
+
+1. Choose the kind and create the file at the path of its address.
+2. Write the frontmatter and the text.
+3. For a `policy` document, end the file with `## Changelog`. The first entry is `### MAJOR.MINOR.PATCH (YYYY-MM-DD)` and matches `version` and `updated`. An initial release states "Initial version."; a later release starts with its change class and rationale ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards)).
+4. Add the address to `baseRoutes` in `scripts/verify-dist.mjs`. A route that script does not list fails the release verification. Add it to `docKinds` in `scripts/verify-source.mjs` to fix its kind.
+5. List it where its section lists its documents. A Governance decision needs a link in `src/pages/governance/decisions/index.astro`. A contributor agreement document needs a link in the agreements index.
+6. Run `npm run release:verify`.
+
+### Checks
+
+`npm run lint:markdown` checks Markdown structure. `npm run build` checks the schema, rejects raw HTML and JSX, and runs `verify:source` and `verify:dist`. `verify:source` checks the kind of each document, the one-form rule, the status against the changelog, the decision lifecycle and the indexes. `verify:dist` checks the route inventory and the internal links.
+
+### Version rule
+
+A change to the text of a policy document is a new release: raise `version` by the level the owning policy defines, set `updated` to the date of the change, and add a dated changelog entry. For the foundational documents the levels are in the [Governance & Decision-Making Charter](https://macro-evidence.com/governance/decision-making). A change to format only does not move the date ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards)). Interface pages, plain documents, this README, and other repository files carry no version.
 
 ## Verification and release
 
@@ -150,18 +218,24 @@ Local `npm run preview` verifies the generated site, but it does not prove Cloud
 
 ## Governance and decisions
 
-Organization-wide mission and platform scope, governance, documentation standards, contribution policy, and trademark policy are maintained in [`macro-evidence/governance`](https://github.com/macro-evidence/governance). Organization-wide GitHub contribution mechanics, the Code of Conduct, Security Policy, and community-health defaults are maintained in [`macro-evidence/.github`](https://github.com/macro-evidence/.github).
+The documents named in [Purpose and scope](#purpose-and-scope) are maintained in this repository and published on [macro-evidence.com](https://macro-evidence.com/governance). The [Governance decisions](https://macro-evidence.com/governance/decisions) page indexes the organization-wide decision series.
 
-Repository-specific architecture and public-interface decisions are indexed in [`decisions/README.md`](decisions/README.md). Decisions that genuinely apply across multiple Macro Evidence repositories belong in [governance's `decisions/`](https://github.com/macro-evidence/governance/tree/main/decisions). Read the applicable ADR before changing a durable boundary; routine copy edits, link corrections, and ordinary maintenance do not require a new ADR unless they cross one.
+Website decisions are indexed in [`decisions/README.md`](decisions/README.md). Read the applicable decision before changing a durable boundary. Routine copy edits, link corrections, and ordinary maintenance do not need a new decision unless they cross one. A material change to the authoring model needs a new decision.
 
-The website's `/security` route is visitor-facing orientation, not a canonical policy record. Vulnerability-reporting policy is canonical in the [Security Policy](https://github.com/macro-evidence/.github/blob/main/SECURITY.md) maintained by `macro-evidence/.github`. The Contribution Policy is published at [`/contribute`](https://macro-evidence.com/contribute).
+The `/security` page holds the Security Policy. The `SECURITY.md` default in `macro-evidence/.github` points to it. The Contribution Policy is published at [`/contribute`](https://macro-evidence.com/contribute).
+
+## Contributing and security reports
+
+The [Contribution guide](https://macro-evidence.com/contribute/guide) explains how to report a problem or propose a change. The [Contribution Policy](https://macro-evidence.com/contribute) and the [contributor agreements](https://macro-evidence.com/legal/contributor-agreements) set the rules for acceptance and contributor rights. This repository publishes no `CONTRIBUTING.md` of its own, so the organization-wide default in `macro-evidence/.github` applies.
+
+Report a suspected vulnerability privately, as the [Security](https://macro-evidence.com/security) page describes. Do not open a public issue for it.
 
 ## Licensing
 
 The repository has four rights layers, as established by [decision 0003](decisions/0003-separate-source-content-identity-and-third-party-rights.md):
 
 - website source/software and repository implementation documentation — [Apache License 2.0](LICENSE);
-- visitor-facing textual content — [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0), with boundaries in [`LICENSING.md`](LICENSING.md);
+- visitor-facing textual content, including the Markdown documents — [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0), with boundaries in [`LICENSING.md`](LICENSING.md). The two contributor agreement reference forms are an exception under [CC BY 3.0](LICENSE-CC-BY-3.0);
 - official Macro Evidence identity assets — excluded from both blanket grants and governed as described in [`BRAND_ASSETS.md`](BRAND_ASSETS.md), the [Trademarks Policy](https://macro-evidence.com/trademarks), and applicable law;
 - third-party material — retained under its applicable upstream terms, with relevant provenance in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
