@@ -20,7 +20,7 @@ Canonical website: https://macro-evidence.com/
 - [Documentation Standards](https://macro-evidence.com/governance/documentation-standards): Documentation ownership, writing, formatting, naming, and commit conventions.
 - [Governance decisions](https://macro-evidence.com/governance/decisions): Organization-level decision records and their statuses.
 - [Trademarks Policy](https://macro-evidence.com/trademarks): Name, mark, and visual-identity use policy.
-- [Security Policy](https://github.com/macro-evidence/.github/blob/main/SECURITY.md): Canonical vulnerability-reporting policy.
+- [Security Policy](https://macro-evidence.com/security): How to report a vulnerability privately, what to include, scope, and response and disclosure.
 
 ## Software and source
 
@@ -39,4 +39,3 @@ Canonical website: https://macro-evidence.com/
 - [Brand assets](https://macro-evidence.com/brand-assets): Official public-distribution identity assets and use guidance.
 - [Licensing](https://macro-evidence.com/licensing): Source, content, identity, and third-party rights boundaries.
 - [Privacy](https://macro-evidence.com/privacy): Website-specific data-handling orientation.
-- [Security](https://macro-evidence.com/security): First-party security-reporting orientation.
