@@ -3,6 +3,12 @@
 // release:verify. Run it by hand after a deploy:
 //   npm run verify:live
 //   npm run verify:live -- https://example.org
+//   npm run verify:live -- --wait 300
+// A run is strict by default: it compares once and fails on the first problem
+// found. Option --wait <seconds> repeats the whole comparison, every 15
+// seconds, until every check passes or the time ends. Use it right after a
+// deploy, when the host can need several minutes to serve the new files.
+// The result line gives the elapsed time and the number of rounds.
 // For a local server (localhost, 127.0.0.1) it compares status and bytes only,
 // because the header, redirect and not-found rules belong to the host. Add
 // --full to check those rules on a local server that follows the host rules.
@@ -11,11 +17,27 @@ import { readdir, readFile } from 'node:fs/promises';
 import { extname, join, relative, sep } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
+const MAX_WAIT_SECONDS = 3600;
 const args = process.argv.slice(2);
-const full = args.includes('--full');
-const base = new URL(
-  args.find((arg) => !arg.startsWith('--')) ?? 'https://macro-evidence.com',
-);
+let full = false;
+let waitSeconds = 0;
+const positional = [];
+for (let index = 0; index < args.length; index += 1) {
+  const arg = args[index];
+  if (arg === '--full') full = true;
+  else if (arg === '--wait' || arg.startsWith('--wait=')) {
+    const value =
+      arg === '--wait' ? args[(index += 1)] : arg.slice('--wait='.length);
+    if (!/^\d+$/.test(value ?? '') || Number(value) > MAX_WAIT_SECONDS)
+      throw new Error(
+        `--wait needs a whole number of seconds from 0 to ${MAX_WAIT_SECONDS}.`,
+      );
+    waitSeconds = Number(value);
+  } else if (arg.startsWith('--')) throw new Error(`Unknown option: ${arg}`);
+  else positional.push(arg);
+}
+if (positional.length > 1) throw new Error('Give at most one base URL.');
+const base = new URL(positional[0] ?? 'https://macro-evidence.com');
 if (!['http:', 'https:'].includes(base.protocol))
   throw new Error('The base URL must use http or https.');
 const isLocalHost = ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname);
@@ -25,6 +47,7 @@ if (!isLocalHost && base.protocol !== 'https:')
 
 const ATTEMPTS = 2;
 const RETRY_DELAY_MS = 2000;
+const ROUND_DELAY_MS = 15000;
 const TIMEOUT_MS = 15000;
 const CONCURRENCY = 6;
 const NOT_FOUND_PATH = '/verify-live-not-found';
@@ -208,25 +231,49 @@ async function checkNotFound() {
   }
 }
 
-await inParallel(targets, checkTarget);
-if (!local) {
-  await inParallel(
-    targets
-      .filter(({ file }) => extname(file) === '.html' && file !== 'index.html')
-      .map(({ path }) => path),
-    checkRedirects,
-  );
-  await checkNotFound();
+// One complete comparison. It clears the results of the earlier round first.
+async function runRound() {
+  failures.length = 0;
+  headerChecks = 0;
+  redirectChecks = 0;
+  await inParallel(targets, checkTarget);
+  if (!local) {
+    await inParallel(
+      targets
+        .filter(
+          ({ file }) => extname(file) === '.html' && file !== 'index.html',
+        )
+        .map(({ path }) => path),
+      checkRedirects,
+    );
+    await checkNotFound();
+  }
 }
 
-if (failures.length > 0) {
-  console.error(failures.sort().join('\n'));
-  console.error(`LIVE VERIFICATION FAILED: ${failures.length} problem(s)`);
-  process.exit(1);
+const startedAt = Date.now();
+const elapsedSeconds = () => Math.round((Date.now() - startedAt) / 1000);
+let rounds = 0;
+for (;;) {
+  rounds += 1;
+  await runRound();
+  if (failures.length === 0) break;
+  const remainingMs = waitSeconds * 1000 - (Date.now() - startedAt);
+  if (remainingMs <= 0) {
+    console.error(failures.sort().join('\n'));
+    console.error(
+      `LIVE VERIFICATION FAILED: ${failures.length} problem(s) after ${rounds} round(s), ${elapsedSeconds()} s elapsed`,
+    );
+    process.exit(1);
+  }
+  console.error(
+    `Round ${rounds}: ${failures.length} problem(s). Next round in ${Math.round(Math.min(ROUND_DELAY_MS, remainingMs) / 1000)} s (${elapsedSeconds()} s of ${waitSeconds} s used).`,
+  );
+  await sleep(Math.min(ROUND_DELAY_MS, remainingMs));
 }
 console.log(
   `LIVE VERIFICATION PASSED for ${base.origin}: ${targets.length} responses compared with dist` +
     (local
       ? ' (local server: headers, redirects and the not-found page not checked)'
-      : `, ${headerChecks} header checks, ${redirectChecks} redirect checks, the not-found page`),
+      : `, ${headerChecks} header checks, ${redirectChecks} redirect checks, the not-found page`) +
+    `; ${rounds} round(s), ${elapsedSeconds()} s elapsed`,
 );
