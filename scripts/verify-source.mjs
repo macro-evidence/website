@@ -110,6 +110,10 @@ const requiredFiles = [
   'src/styles/global.css',
   'src/styles/fonts.css',
   'decisions/README.md',
+  'guides/README.md',
+  'guides/website-development.md',
+  'guides/authoring-documents.md',
+  'guides/release-and-deployment.md',
 ];
 for (const path of requiredFiles) await mustExist(join(root, path), path);
 
@@ -927,17 +931,52 @@ for (const mirrorLanguage of [
   }
 }
 const repositoryReadme = await readFile(join(root, 'README.md'), 'utf8');
+const guidePaths = repoFiles
+  .map((path) => relative(root, path).replaceAll('\\', '/'))
+  .filter((rel) => rel.startsWith('guides/') && rel.endsWith('.md'))
+  .sort();
 
-for (const mirrorGuidance of [
-  'npm run check:canonical-records',
-  'npm run sync:canonical-records',
-  'canonical-records/manifest.json',
-]) {
-  if (repositoryReadme.includes(mirrorGuidance)) {
-    throw new Error(
-      `Canonical-record mirror guidance is not permitted in README: ${mirrorGuidance}`,
-    );
+// The guides hold the text that the README used to hold, so the same
+// prohibitions apply to the README and to every guide.
+for (const rel of ['README.md', ...guidePaths]) {
+  const text = await readFile(join(root, rel), 'utf8');
+  for (const mirrorGuidance of [
+    'npm run check:canonical-records',
+    'npm run sync:canonical-records',
+    'canonical-records/manifest.json',
+  ]) {
+    if (text.includes(mirrorGuidance)) {
+      throw new Error(
+        `Canonical-record mirror guidance is not permitted in ${rel}: ${mirrorGuidance}`,
+      );
+    }
   }
+}
+
+// The README and the guides follow the document patterns above that concern
+// addresses and links. Inline code spans are ignored here, because the guides
+// describe these patterns in code spans.
+for (const rel of ['README.md', ...guidePaths]) {
+  let inFence = false;
+  const lines = (await readFile(join(root, rel), 'utf8')).split(/\r?\n/);
+  for (const [index, line] of lines.entries()) {
+    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+    if (inFence) continue;
+    const prose = line.replace(/`[^`]*`/g, '');
+    for (const [pattern, description] of forbiddenInDocuments)
+      if (pattern.test(prose))
+        throw new Error(`${rel}:${index + 1} contains ${description}.`);
+  }
+}
+
+// The README links every guide, and the guides index links every other guide.
+const guidesIndex = await readFile(join(root, 'guides', 'README.md'), 'utf8');
+for (const rel of guidePaths) {
+  if (!repositoryReadme.includes(`](${rel})`))
+    throw new Error(`README.md must link ${rel}.`);
+  const name = rel.slice('guides/'.length);
+  if (name !== 'README.md' && !guidesIndex.includes(`](${name})`))
+    throw new Error(`guides/README.md must link ${name}.`);
 }
 
 for (const path of repoFiles) {
