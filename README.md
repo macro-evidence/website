@@ -24,20 +24,54 @@ Records that another repository owns stay there. [`macro-evidence/.github`](http
 ## Repository structure
 
 ```text
-.github/             Dependency-maintenance and verification workflows
-decisions/           Website decision records (the website series)
-guides/              Guides by audience: development, authoring documents, release
-public/              Static resources, security metadata, identity assets, and theme helper
-scripts/             Verification, Markdown plugin, and license-publication tooling
-src/components/      Shared Astro components
-src/content/docs/    Normative documents, written as Markdown
-src/content.config.ts  Schema of the document collection
-src/layouts/         Shared page shell
-src/pages/           Interface pages and the route that renders the documents
-src/styles/          Global CSS modules by responsibility
+website/
+├── .github/                 Dependency-maintenance and verification workflows
+├── decisions/               Website decision records (the website series)
+├── guides/                  Guides by audience: development, authoring documents, release
+├── public/                  Static resources, security metadata, identity assets, and theme helper
+├── scripts/                 Verification, Markdown plugin, and license-publication tooling
+├── src/
+│   ├── components/          Shared Astro components
+│   ├── content/docs/        Normative documents, written as Markdown
+│   ├── content.config.ts    Schema of the document collection
+│   ├── layouts/             Shared page shell
+│   ├── pages/               Interface pages and the route that renders the documents
+│   └── styles/              Global CSS modules by responsibility
+├── BRAND_ASSETS.md          Licensing of the official identity assets
+├── LICENSE                  Apache License 2.0
+├── LICENSE-CC-BY-3.0        CC BY 3.0 legal code
+├── LICENSE-CC-BY-SA-4.0     CC BY-SA 4.0 legal text
+├── LICENSING.md             Licensing boundaries
+├── THIRD_PARTY_NOTICES.md   Third-party material and its provenance
+├── .nvmrc                   Node.js version pin
+├── astro.config.mjs         Astro configuration
+├── package.json             Scripts, exact-pinned dependencies, and runtime pins
+└── wrangler.jsonc           Cloudflare Workers Static Assets configuration
 ```
 
 Root files define runtime, package, deployment, licensing, and repository-maintenance behavior.
+
+## Quick start
+
+Use the Node.js version in [`.nvmrc`](.nvmrc) and the npm version in the `packageManager` field of [`package.json`](package.json). Install the locked dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Run the complete release gate. CI runs the same gate for every pull request:
+
+```bash
+npm run release:verify
+```
+
+The [guides](guides/README.md) explain each command, the architecture, and the release process.
 
 ## Guides
 
