@@ -4,10 +4,7 @@ For engineers who build, run and change the website. Back to the [guides index](
 
 ## Toolchain and local development
 
-The supported runtime baseline is:
-
-- Node.js **24.22.1** exactly
-- npm **12.2.3** exactly
+The runtime versions are exact pins. [`.nvmrc`](../.nvmrc) names the Node.js version. The `engines` field of [`package.json`](../package.json) names the Node.js and npm versions, and its `packageManager` field names the npm version. The source verification checks each of these pins and the npm pin in the CI workflow, and npm refuses to install under other versions (`engine-strict` in [`.npmrc`](../.npmrc)).
 
 Direct framework, compiler, build, and other package dependencies are exact-pinned in [`package.json`](../package.json); [`package-lock.json`](../package-lock.json) is the authoritative resolved dependency graph. Use `npm ci` for a clean reproducible install rather than independently selecting dependency versions. npm dependency install scripts are deny-by-default; reviewed exceptions are declared in `package.json`.
 
@@ -15,38 +12,68 @@ The Markdown processor (`satteri` with `@astrojs/markdown-satteri`) is exact-pin
 
 The build emits Inter as a first-party static webfont. Its exact package identity, license, integrity, and upstream attribution are recorded in [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md); visitors do not contact a third-party font host.
 
-Install and start the development server:
+Compare your Node.js and npm versions with the pins. The command prints the pins first, then your versions:
 
-```sh
+```bash
+cat .nvmrc
+node --print "require('./package.json').packageManager"
+node --version
+npm --version
+```
+
+If you use nvm, install the Node.js version that `.nvmrc` names:
+
+```bash
+nvm install
+```
+
+Install the locked dependencies. Use `npm ci`, not `npm install`:
+
+```bash
 npm ci
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Apply the repository's canonical code/configuration formatting and run the static lint gates:
+Apply the repository's canonical code and configuration formatting:
 
-```sh
+```bash
 npm run format
+```
+
+Check the formatting without changing files:
+
+```bash
 npm run format:check
+```
+
+Run the static lint gates for code and Markdown:
+
+```bash
 npm run lint
 ```
 
 Prettier owns executable/source/configuration formatting in the paths declared by `package.json`; it does **not** rewrite Markdown prose. Markdown is checked separately with the exact-pinned `markdownlint-cli` dependency. This repository's Markdown lint baseline keeps the standard rules while disabling line-length enforcement so policy prose, tables, and durable URLs are not mechanically reflowed.
 
-Build production output:
+Build the production output:
 
-```sh
+```bash
 npm run build
 ```
 
 Run the complete release gate after a clean install:
 
-```sh
+```bash
 npm run release:verify
 ```
 
-Preview generated output:
+Preview the generated output:
 
-```sh
+```bash
 npm run preview
 ```
 
