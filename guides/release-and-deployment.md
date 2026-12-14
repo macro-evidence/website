@@ -13,11 +13,13 @@ The release path verifies canonical code/configuration formatting, Markdown stru
 | `npm run lint:code` | ESLint and Astro static-analysis rules for executable repository source |
 | `npm run lint:markdown` | Repository Markdown structure and hygiene checks |
 | `npm run lint` | Run both code and Markdown lint gates |
+| `npm run check` | Astro diagnostics for the `.astro` files and TypeScript |
 | `npm run verify:source` | Repository/source constraints and durable architecture boundaries |
 | `npm run verify:links` | Relative links and heading anchors in repository Markdown |
 | `npm run verify:assets` | Hash-pinned official identity assets |
 | `npm run copy:licenses` | Exact website and Inter license material carried into built output |
 | `npm run verify:dist` | Generated routes, metadata, links, resources, security, and licensing output |
+| `npm run build` | Run the format check, the lint, source, link and asset gates and the Astro diagnostics, then build `dist`, copy the license texts and verify the output |
 | `npm run release:verify` | Full build plus vulnerability audit of all dependencies |
 | `npm run verify:live` | Read-only comparison of the deployed site with the built output (status, bytes, headers, redirects). Run by hand after a deploy. Not part of `release:verify`. One run by default; `-- --wait <seconds>` repeats the comparison until every check passes or the time ends (right after a deploy the host can need about 4 minutes) |
 

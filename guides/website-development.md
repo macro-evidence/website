@@ -65,7 +65,7 @@ Build the production output:
 npm run build
 ```
 
-Run the complete release gate after a clean install:
+Run the complete release gate after a clean install. [Release and deployment](release-and-deployment.md#verification) describes each step that it runs:
 
 ```bash
 npm run release:verify
@@ -85,7 +85,7 @@ The site is statically generated and intentionally low-data. Repository code con
 
 The Content Security Policy permits the required first-party static resources while keeping remote font origins, frames, forms, unexpected connections, and unsafe inline/eval execution disabled.
 
-Other repositories are navigation destinations only, not build or runtime dependencies. The documents in `src/content/docs` are the canonical text, not copies of text kept elsewhere, and the website keeps no synchronized copy of a record that another repository owns. [Website decision 0005](../decisions/0005-keep-canonical-records-in-their-owning-repositories.md), which first set that boundary, is superseded by Governance decision 0013 for the governance content named above.
+Other repositories are navigation destinations only, not build or runtime dependencies. The documents in `src/content/docs` are the canonical text, not copies of text kept elsewhere, and the website keeps no synchronized copy of a record that another repository owns. [Website decision 0005](../decisions/0005-keep-canonical-records-in-their-owning-repositories.md), which first set that boundary, is superseded by [Governance decision 0013](https://macro-evidence.com/governance/decisions/0013-consolidate-governance-publication-into-the-website-repository) for the governance documents that the [README](../README.md#purpose-and-scope) names.
 
 The site publishes `/llms.txt` as a concise machine-oriented index of public first-party sources and declares it with `rel="describedby"`. This is a discovery aid, not a replacement for canonical records, search-engine metadata, or crawler controls. Schema.org `Organization` and `WebSite` metadata remain CSP-compatible microdata rather than inline JSON-LD so the strict no-inline-script boundary is preserved.
 
@@ -97,7 +97,7 @@ Responsive behavior is one fluid system with bounded breakpoints. The compact he
 
 ## Routes
 
-Interface pages are Astro pages in `src/pages`. Documents are Markdown files in `src/content/docs`; one route, `src/pages/[...slug].astro`, renders all of them.
+Interface pages are Astro pages in `src/pages`. Documents are Markdown files in `src/content/docs`; one route, `src/pages/[...slug].astro`, renders all of them. [Authoring documents](authoring-documents.md) explains how to write and add one.
 
 | Route | Form | Role |
 | --- | --- | --- |
