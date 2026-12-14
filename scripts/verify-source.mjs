@@ -63,6 +63,7 @@ const requiredFiles = [
   'public/.well-known/security.txt',
   'scripts/copy-license-files.mjs',
   'scripts/verify-source.mjs',
+  'scripts/verify-links.mjs',
   'scripts/verify-assets.mjs',
   'scripts/verify-dist.mjs',
   'scripts/verify-live.mjs',
@@ -473,6 +474,7 @@ if (
   );
 for (const [name, expected] of Object.entries({
   'verify:source': 'node scripts/verify-source.mjs',
+  'verify:links': 'node scripts/verify-links.mjs',
   'verify:assets': 'node scripts/verify-assets.mjs',
   'verify:dist': 'node scripts/verify-dist.mjs',
   'verify:live': 'node scripts/verify-live.mjs',
@@ -486,7 +488,7 @@ for (const [name, expected] of Object.entries({
   'lint:markdown': 'markdownlint "**/*.md" --ignore-path .gitignore',
   lint: 'npm run lint:code && npm run lint:markdown',
   build:
-    'npm run format:check && npm run lint && npm run verify:source && npm run verify:assets && astro check && astro build && npm run copy:licenses && npm run verify:dist',
+    'npm run format:check && npm run lint && npm run verify:source && npm run verify:links && npm run verify:assets && astro check && astro build && npm run copy:licenses && npm run verify:dist',
   'release:verify': 'npm run build && npm audit --audit-level=moderate',
 })) {
   if (packageJson.scripts?.[name] !== expected)

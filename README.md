@@ -192,7 +192,7 @@ A change to the text of a policy document is a new release: raise `version` by t
 
 ## Verification and release
 
-The release path verifies canonical code/configuration formatting, Markdown structure, repository/source constraints, frozen identity assets, Astro diagnostics, generated routes and metadata, internal link/resource integrity, security headers, first-party font delivery, licensing material, and the dependency audit.
+The release path verifies canonical code/configuration formatting, Markdown structure, repository/source constraints, relative links in repository Markdown, frozen identity assets, Astro diagnostics, generated routes and metadata, internal link/resource integrity, security headers, first-party font delivery, licensing material, and the dependency audit.
 
 | Command | Responsibility |
 | --- | --- |
@@ -202,6 +202,7 @@ The release path verifies canonical code/configuration formatting, Markdown stru
 | `npm run lint:markdown` | Repository Markdown structure and hygiene checks |
 | `npm run lint` | Run both code and Markdown lint gates |
 | `npm run verify:source` | Repository/source constraints and durable architecture boundaries |
+| `npm run verify:links` | Relative links and heading anchors in repository Markdown |
 | `npm run verify:assets` | Hash-pinned official identity assets |
 | `npm run copy:licenses` | Exact website and Inter license material carried into built output |
 | `npm run verify:dist` | Generated routes, metadata, links, resources, security, and licensing output |
