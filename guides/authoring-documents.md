@@ -21,7 +21,7 @@ The `kind` field decides the other fields and the status block that the page sho
 ## Status forms
 
 - A `policy` document shows its version, status and last-updated date. `statusNote` carries a mark such as "Public reference form; not itself an executed agreement". The source check requires a published policy to be `Active`, and its `version` and `updated` to equal the first entry of its `## Changelog`.
-- A Governance decision takes its number from the file name `NNNN-short-title.md`. An `Accepted` decision states its acceptance date. A `Superseded` decision names `supersededBy` and has no date. A decision that is superseded in part stays `Accepted`, names `supersededInPartBy`, and carries one note block directly after the lifecycle lines that links to the later decision. The lifecycle rules are in [Documentation Standards §5.2](https://macro-evidence.com/governance/documentation-standards).
+- A Governance decision takes its number from the file name `NNNN-short-title.md`. An `Accepted` decision states its acceptance date. A `Superseded` decision names `supersededBy` and has no date. A decision that is superseded in part stays `Accepted`, names `supersededInPartBy`, and carries one note block directly after the lifecycle lines that links to the later decision. The lifecycle rules are in [Documentation Standards §5.2](https://macro-evidence.com/governance/documentation-standards#52-lifecycle-metadata).
 
 ## Writing rules
 
@@ -33,7 +33,7 @@ The `kind` field decides the other fields and the status block that the page sho
 
 1. Choose the kind and create the file at the path of its address.
 2. Write the frontmatter and the text.
-3. For a `policy` document, end the file with `## Changelog`. The first entry is `### MAJOR.MINOR.PATCH (YYYY-MM-DD)` and matches `version` and `updated`. An initial release states "Initial version."; a later release starts with its change class and rationale ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards)).
+3. For a `policy` document, end the file with `## Changelog`. The first entry is `### MAJOR.MINOR.PATCH (YYYY-MM-DD)` and matches `version` and `updated`. An initial release states "Initial version."; a later release starts with its change class and rationale ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards#4-document-lifecycle-and-versioning)).
 4. Add the address to `baseRoutes` in `scripts/verify-dist.mjs`. A route that script does not list fails the release verification. Add it to `docKinds` in `scripts/verify-source.mjs` to fix its kind.
 5. List it where its section lists its documents. A Governance decision needs a link in `src/pages/governance/decisions/index.astro`. A contributor agreement document needs a link in the agreements index.
 6. Run `npm run release:verify`.
@@ -44,4 +44,4 @@ The `kind` field decides the other fields and the status block that the page sho
 
 ## Version rule
 
-A change to the text of a policy document is a new release: raise `version` by the level the owning policy defines, set `updated` to the date of the change, and add a dated changelog entry. For the foundational documents the levels are in the [Governance & Decision-Making Charter](https://macro-evidence.com/governance/decision-making). A change to format only does not move the date ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards)). Interface pages, plain documents, the README, the guides, and other repository files carry no version.
+A change to the text of a policy document is a new release: raise `version` by the level the owning policy defines, set `updated` to the date of the change, and add a dated changelog entry. For the foundational documents the levels are in the [Governance & Decision-Making Charter](https://macro-evidence.com/governance/decision-making). A change to format only does not move the date ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards#4-document-lifecycle-and-versioning)). Interface pages, plain documents, the README, the guides, and other repository files carry no version.

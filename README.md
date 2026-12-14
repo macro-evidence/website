@@ -10,7 +10,7 @@ This repository owns the first-party organization website: routes, components, s
 
 [Macro Data Observatory (MDO)](https://github.com/macro-evidence/macro-data-observatory) is a separate product surface. Until a first-party MDO product site is deployed and verified, the organization website routes visitors to MDO's public GitHub repository without duplicating volatile product documentation, provider inventories, APIs, catalogue behavior, or future product interfaces.
 
-Records that another repository owns stay there. [`macro-evidence/.github`](https://github.com/macro-evidence/.github) holds the organization-wide GitHub community-health files: issue forms, the pull-request template, the organization profile, a copy of the Code of Conduct, and short files that point to this website. [Macro Data Observatory](https://github.com/macro-evidence/macro-data-observatory) holds its own technical documentation and decisions. The website links to those records and does not mirror them. The build, CI and serving never fetch another Macro Evidence repository.
+Records that another repository owns stay there. [`macro-evidence/.github`](https://github.com/macro-evidence/.github) holds the organization-wide GitHub community-health files: issue forms, the pull-request template, the organization profile, a copy of the Code of Conduct, and short files that point to this website. MDO holds its own technical documentation and decisions. The website links to those records and does not mirror them. The build, CI and serving never fetch another Macro Evidence repository.
 
 | Subject | Where it lives |
 | --- | --- |
@@ -29,27 +29,35 @@ website/
 ├── decisions/               Website decision records (the website series)
 ├── guides/                  Guides by audience: development, authoring documents, release
 ├── public/                  Static resources, security metadata, identity assets, and theme helper
-├── scripts/                 Verification, Markdown plugin, and license-publication tooling
+├── scripts/                 Verification, Markdown plugin, and license-publication tooling, and the identity-asset hash list
 ├── src/
 │   ├── components/          Shared Astro components
 │   ├── content/docs/        Normative documents, written as Markdown
 │   ├── content.config.ts    Schema of the document collection
+│   ├── env.d.ts             Astro client type references
 │   ├── layouts/             Shared page shell
 │   ├── pages/               Interface pages and the route that renders the documents
 │   └── styles/              Global CSS modules by responsibility
+├── .gitattributes           Line-ending and binary-file rules
+├── .gitignore               Files that Git ignores
+├── .markdownlint.jsonc      Markdown lint rules
+├── .npmrc                   npm settings: engine check, install-script policy and audit
+├── .nvmrc                   Node.js version pin
 ├── BRAND_ASSETS.md          Licensing of the official identity assets
 ├── LICENSE                  Apache License 2.0
 ├── LICENSE-CC-BY-3.0        CC BY 3.0 legal code
 ├── LICENSE-CC-BY-SA-4.0     CC BY-SA 4.0 legal text
 ├── LICENSING.md             Licensing boundaries
+├── README.md                This file
 ├── THIRD_PARTY_NOTICES.md   Third-party material and its provenance
-├── .nvmrc                   Node.js version pin
 ├── astro.config.mjs         Astro configuration
+├── eslint.config.mjs        ESLint configuration
+├── package-lock.json        Resolved dependency graph
 ├── package.json             Scripts, exact-pinned dependencies, and runtime pins
+├── prettier.config.mjs      Prettier configuration
+├── tsconfig.json            TypeScript configuration
 └── wrangler.jsonc           Cloudflare Workers Static Assets configuration
 ```
-
-Root files define runtime, package, deployment, licensing, and repository-maintenance behavior.
 
 ## Quick start
 
@@ -71,8 +79,6 @@ Run the complete release gate. CI runs the same gate for every pull request:
 npm run release:verify
 ```
 
-The [guides](guides/README.md) explain each command, the architecture, and the release process.
-
 ## Guides
 
 The [guides](guides/README.md) hold the detailed instructions, by audience:
@@ -87,13 +93,11 @@ The documents named in [Purpose and scope](#purpose-and-scope) are maintained in
 
 Website decisions are indexed in [`decisions/README.md`](decisions/README.md). Read the applicable decision before changing a durable boundary. Routine copy edits, link corrections, and ordinary maintenance do not need a new decision unless they cross one. A material change to the authoring model needs a new decision.
 
-The `/security` page holds the Security Policy. The `SECURITY.md` default in `macro-evidence/.github` points to it. The Contribution Policy is published at [`/contribute`](https://macro-evidence.com/contribute).
-
 ## Contributing and security reports
 
 The [Contribution guide](https://macro-evidence.com/contribute/guide) explains how to report a problem or propose a change. The [Contribution Policy](https://macro-evidence.com/contribute) and the [contributor agreements](https://macro-evidence.com/legal/contributor-agreements) set the rules for acceptance and contributor rights. This repository publishes no `CONTRIBUTING.md` of its own, so the organization-wide default in `macro-evidence/.github` applies.
 
-Report a suspected vulnerability privately, as the [Security](https://macro-evidence.com/security) page describes. Do not open a public issue for it.
+Report a suspected vulnerability privately, as the [Security](https://macro-evidence.com/security) page describes. The `SECURITY.md` default in `macro-evidence/.github` points to that page. Do not open a public issue for it.
 
 ## Licensing
 
