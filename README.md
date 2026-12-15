@@ -1,4 +1,12 @@
-# Macro Evidence Website
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/assets/brand/downloads/macro-evidence_lockup-horizontal-white_v1.svg">
+    <source media="(prefers-color-scheme: light)" srcset="public/assets/brand/downloads/macro-evidence_lockup-horizontal-primary_v1.svg">
+    <img alt="Macro Evidence" src="public/assets/brand/downloads/macro-evidence_lockup-horizontal-primary_v1.svg" width="600">
+  </picture>
+</p>
+
+# Website
 
 [![Verification](https://github.com/macro-evidence/website/actions/workflows/verification.yml/badge.svg?branch=main&event=push)](https://github.com/macro-evidence/website/actions/workflows/verification.yml)
 

@@ -1,4 +1,12 @@
 {
   "default": true,
-  "MD013": false
+  "MD013": false,
+  // The README opens with the lockup. A picture element shows the white form
+  // on a dark theme and the primary form on a light theme, and a paragraph
+  // element centers it. These four elements are the only raw HTML allowed in
+  // repository Markdown, and the README may hold content before its first
+  // heading. Documents in src/content/docs stay free of raw HTML because the
+  // build rejects it.
+  "MD033": { "allowed_elements": ["img", "p", "picture", "source"] },
+  "MD041": { "allow_preamble": true }
 }
