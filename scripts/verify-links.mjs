@@ -98,6 +98,28 @@ async function exists(path) {
 const inlineLink = /\]\(\s*<?([^)\s>]*)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
 const referenceDefinition = /^ {0,3}\[[^\]]+\]:\s*<?(\S+?)>?(?:\s+.*)?$/;
 const hasScheme = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
+const imageTag = /<(?:img|source)\b[^>]*>/gi;
+const imageAttribute = /(?<![\w-])(src|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+
+// The paths in the src and srcset attributes of the img and source elements
+// on one line. The README uses these elements to show the lockup, and the
+// attributes of one element must be on one line. A srcset holds addresses
+// with optional descriptors, separated by commas.
+function imageTargets(line) {
+  const targets = [];
+  for (const [tag] of line.matchAll(imageTag)) {
+    for (const match of tag.matchAll(imageAttribute)) {
+      const value = (match[2] ?? match[3]).trim();
+      if (match[1].toLowerCase() === 'src' || value === '') {
+        targets.push(value);
+        continue;
+      }
+      for (const candidate of value.split(','))
+        targets.push(candidate.trim().split(/\s+/)[0]);
+    }
+  }
+  return targets;
+}
 
 const problems = [];
 let linkCount = 0;
@@ -109,6 +131,7 @@ for (const file of files) {
     const targets = [...line.matchAll(inlineLink)].map((match) => match[1]);
     const definition = line.match(referenceDefinition);
     if (definition) targets.push(definition[1]);
+    targets.push(...imageTargets(line));
     for (const target of targets) {
       if (hasScheme.test(target)) continue;
       linkCount += 1;
