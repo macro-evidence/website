@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { parse as parseJsonc, printParseErrorCode } from 'jsonc-parser';
 import { basename, extname, join, relative } from 'node:path';
@@ -977,6 +978,58 @@ for (const rel of guidePaths) {
   const name = rel.slice('guides/'.length);
   if (name !== 'README.md' && !guidesIndex.includes(`](${name})`))
     throw new Error(`guides/README.md must link ${name}.`);
+}
+
+// The tree in the README lists every entry at the root of the repository and
+// nothing else. The list of entries comes from Git: tracked files and files
+// that are new but not ignored.
+const rootEntries = new Set();
+for (const path of execFileSync(
+  'git',
+  ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+  { cwd: root, encoding: 'utf8' },
+)
+  .split('\0')
+  .filter(Boolean)) {
+  const [first, ...rest] = path.split('/');
+  try {
+    await stat(join(root, first));
+  } catch {
+    continue;
+  }
+  rootEntries.add(rest.length > 0 ? `${first}/` : first);
+}
+const structure = repositoryReadme
+  .split('## Repository structure')[1]
+  ?.split('```text')[1]
+  ?.split('```')[0];
+if (structure === undefined)
+  throw new Error('README.md must hold the repository tree in a text block.');
+const treeEntries = new Set(
+  [...structure.matchAll(/^[├└]── (\S+)/gm)].map((match) => match[1]),
+);
+for (const entry of [...rootEntries].sort())
+  if (!treeEntries.has(entry))
+    throw new Error(`The README tree does not list ${entry}.`);
+for (const entry of [...treeEntries].sort())
+  if (!rootEntries.has(entry))
+    throw new Error(
+      `The README tree lists ${entry}, which is not at the root of the repository.`,
+    );
+
+// Every package script appears as a command in the README or in a guide.
+const documentation = [
+  repositoryReadme,
+  ...(await Promise.all(
+    guidePaths.map((rel) => readFile(join(root, rel), 'utf8')),
+  )),
+].join('\n');
+for (const name of Object.keys(packageJson.scripts ?? {})) {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!new RegExp(`npm run ${escaped}(?![\\w:-])`).test(documentation))
+    throw new Error(
+      `The package script "${name}" is not documented. Add "npm run ${name}" to the README or to a guide.`,
+    );
 }
 
 for (const path of repoFiles) {

@@ -14,7 +14,7 @@ The release path verifies canonical code/configuration formatting, Markdown stru
 | `npm run lint:markdown` | Repository Markdown structure and hygiene checks |
 | `npm run lint` | Run both code and Markdown lint gates |
 | `npm run check` | Astro diagnostics for the `.astro` files and TypeScript |
-| `npm run verify:source` | Repository/source constraints and durable architecture boundaries |
+| `npm run verify:source` | Repository/source constraints and durable architecture boundaries. It also checks that the README tree lists every root entry and that the README or a guide documents every package script |
 | `npm run verify:links` | Relative links and heading anchors in repository Markdown, and the image sources of HTML images |
 | `npm run verify:assets` | Hash-pinned official identity assets |
 | `npm run copy:licenses` | Exact website and Inter license material carried into built output |
