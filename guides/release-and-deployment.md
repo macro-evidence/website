@@ -72,3 +72,71 @@ Local `npm run preview` verifies the generated site, but it does not prove Cloud
    ```
 
 8. Verify that the host injected no analytics or RUM script and that nothing else unexpected changed. [Decision 0002](../decisions/0002-static-low-data-site-architecture.md) records that the site publishes none.
+
+## Releases
+
+A release records one deployed build. It has three parts: a changelog entry, a signed Git tag and a GitHub release. A release makes no Semantic Versioning claim. Its name is the date of the deployment in the form `YYYY-MM-DD`. A second deployment on the same day adds `.2`, a third adds `.3`.
+
+No release has been published yet, so this procedure has not been used. [`CHANGELOG.md`](../CHANGELOG.md) records the releases.
+
+### Changelog entry
+
+Each release has one entry in [`CHANGELOG.md`](../CHANGELOG.md), newest first. The file has no unreleased section. An entry has this form:
+
+```markdown
+## YYYY-MM-DD
+
+### Site
+
+- A change that visitors receive, including a dependency update that changes the built output.
+
+### Structure
+
+- A change to the layout, documentation, checks or tooling of the repository.
+
+### Policy documents
+
+- [Document title](https://macro-evidence.com/<path>#changelog): the version that the document now carries.
+```
+
+Omit a group that has no change. A policy document keeps its own changelog, so the entry links it and does not copy its text. The entry holds neither the Version ID nor the commit, because both are known only after the deployment. The release notes hold them.
+
+### Procedure
+
+Follow the steps in order.
+
+1. Write the entry in a pull request and merge it. The entry covers the changes since the previous release.
+
+2. Deploy and check the site with the steps of [Deployment](#deployment). Keep the commit from step 3 and the Version ID from step 6.
+
+3. Create a signed tag on that commit and verify the signature. Use the release name as the tag name:
+
+   ```bash
+   git tag -s <name> <commit> -m "<name>" && git tag -v <name>
+   ```
+
+4. Push the tag:
+
+   ```bash
+   git push origin <name>
+   ```
+
+5. Create the release from the tag. The notes hold the full commit, the Version ID and a link to the changelog:
+
+   ```bash
+   gh release create <name> --verify-tag --title "<name>" --notes-file - <<'EOF'
+   Commit: <full commit hash>
+   Wrangler Version ID: <Version ID>
+   Changelog: https://github.com/macro-evidence/website/blob/main/CHANGELOG.md
+   EOF
+   ```
+
+Do not move or delete a release tag. A correction is a new release.
+
+### To verify at the first release
+
+These points are not verified yet. Verify each before the first release and update this guide with the result:
+
+- Whether immutable releases are available for this repository, and how a maintainer enables them before the release is published.
+- Whether the repository rules allow a maintainer to push a tag, and whether they require a signature on a tag.
+- Which signing method `git tag -s` uses for the maintainer, and that GitHub shows the tag as verified.
