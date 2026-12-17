@@ -52,6 +52,7 @@ website/
 ├── .npmrc                   npm settings: engine check, install-script policy and audit
 ├── .nvmrc                   Node.js version pin
 ├── BRAND_ASSETS.md          Licensing of the official identity assets
+├── CHANGELOG.md             Release history
 ├── LICENSE                  Apache License 2.0
 ├── LICENSE-CC-BY-3.0        CC BY 3.0 legal code
 ├── LICENSE-CC-BY-SA-4.0     CC BY-SA 4.0 legal text

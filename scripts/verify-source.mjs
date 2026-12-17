@@ -42,6 +42,7 @@ async function mustExist(path, label = relative(root, path)) {
 const requiredFiles = [
   'README.md',
   'BRAND_ASSETS.md',
+  'CHANGELOG.md',
   'LICENSING.md',
   'NOTICE',
   'THIRD_PARTY_NOTICES.md',
@@ -981,6 +982,35 @@ for (const rel of ['LICENSING.md', 'THIRD_PARTY_NOTICES.md']) {
       throw new Error(`${rel} must name the integrity value of ${interName}.`);
   }
 }
+// An entry in CHANGELOG.md has the date of the deployment as its heading
+// (YYYY-MM-DD, with .2 or .3 for a later deployment on the same day), newest
+// first, and groups its changes under the three headings that the release
+// guide names.
+const changelogLines = (await readFile(join(root, 'CHANGELOG.md'), 'utf8'))
+  .split(/\r?\n/)
+  .map((line, index) => ({ line, number: index + 1 }));
+let previousRelease = null;
+for (const { line, number } of changelogLines) {
+  if (/^## /.test(line)) {
+    const release = line.slice(3);
+    if (!/^\d{4}-\d{2}-\d{2}(?:\.[2-9])?$/.test(release))
+      throw new Error(
+        `CHANGELOG.md:${number} heading must be YYYY-MM-DD, with .2 or .3 for a later deployment on one day.`,
+      );
+    if (previousRelease !== null && release >= previousRelease)
+      throw new Error(
+        `CHANGELOG.md:${number} entries must be newest first: ${release} follows ${previousRelease}.`,
+      );
+    previousRelease = release;
+  } else if (
+    /^### /.test(line) &&
+    !['### Site', '### Structure', '### Policy documents'].includes(line)
+  )
+    throw new Error(
+      `CHANGELOG.md:${number} group must be Site, Structure or Policy documents.`,
+    );
+}
+
 const repositoryReadme = await readFile(join(root, 'README.md'), 'utf8');
 const guidePaths = repoFiles
   .map((path) => relative(root, path).replaceAll('\\', '/'))
