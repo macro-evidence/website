@@ -950,6 +950,37 @@ for (const mirrorLanguage of [
     );
   }
 }
+// The Inter package version and integrity that the licensing documents name
+// equal package.json and package-lock.json. The notices must name both. A
+// version bump changes the pins, the lock file and these documents together.
+const interName = '@fontsource-variable/inter';
+const interVersion = packageJson.dependencies?.[interName];
+const interIntegrity =
+  packageLock.packages?.[`node_modules/${interName}`]?.integrity;
+for (const rel of ['LICENSING.md', 'THIRD_PARTY_NOTICES.md']) {
+  const text = await readFile(join(root, rel), 'utf8');
+  const versions = [
+    ...text.matchAll(
+      /@fontsource-variable\/inter@(\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)/g,
+    ),
+  ].map((match) => match[1]);
+  for (const version of versions)
+    if (version !== interVersion)
+      throw new Error(
+        `${rel} names ${interName}@${version}, but package.json pins ${interVersion}.`,
+      );
+  for (const [integrity] of text.matchAll(/sha512-[A-Za-z0-9+/]+={0,2}/g))
+    if (integrity !== interIntegrity)
+      throw new Error(
+        `${rel} names an integrity value that package-lock.json does not hold for ${interName}.`,
+      );
+  if (rel === 'THIRD_PARTY_NOTICES.md') {
+    if (!versions.includes(interVersion))
+      throw new Error(`${rel} must name ${interName}@${interVersion}.`);
+    if (!text.includes(interIntegrity))
+      throw new Error(`${rel} must name the integrity value of ${interName}.`);
+  }
+}
 const repositoryReadme = await readFile(join(root, 'README.md'), 'utf8');
 const guidePaths = repoFiles
   .map((path) => relative(root, path).replaceAll('\\', '/'))
