@@ -927,10 +927,14 @@ for (const required of [
 
 const contentLicense = await readFile(join(root, 'LICENSING.md'), 'utf8');
 for (const required of [
-  '## Visitor-facing textual content — CC BY-SA 4.0',
-  '## Website source/software — Apache-2.0',
-  '## Official Macro Evidence identity assets — separately governed',
+  '| Layer | Where | License | Notes |',
+  '## Layers',
+  '## Exception: contributor agreement forms (CC BY 3.0)',
+  '## Reuse',
   '## Third-party material',
+  '## License texts',
+  'Macro Evidence, "<document title>", https://macro-evidence.com/<path>, CC BY-SA 4.0',
+  '[`NOTICE`](NOTICE)',
 ]) {
   if (!contentLicense.includes(required))
     throw new Error(`Licensing boundary missing: ${required}`);

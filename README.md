@@ -55,7 +55,7 @@ website/
 ├── LICENSE                  Apache License 2.0
 ├── LICENSE-CC-BY-3.0        CC BY 3.0 legal code
 ├── LICENSE-CC-BY-SA-4.0     CC BY-SA 4.0 legal text
-├── LICENSING.md             Licensing boundaries
+├── LICENSING.md             Licensing map by layer
 ├── NOTICE                   Project name and copyright line
 ├── README.md                This file
 ├── THIRD_PARTY_NOTICES.md   Third-party material and its provenance
@@ -110,11 +110,4 @@ Report a suspected vulnerability privately, as the [Security](https://macro-evid
 
 ## Licensing
 
-The repository has four rights layers, as established by [decision 0003](decisions/0003-separate-source-content-identity-and-third-party-rights.md):
-
-- website source/software and repository implementation documentation — [Apache License 2.0](LICENSE);
-- visitor-facing textual content, including the Markdown documents — [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0), with boundaries in [`LICENSING.md`](LICENSING.md). The two contributor agreement reference forms are an exception under [CC BY 3.0](LICENSE-CC-BY-3.0);
-- official Macro Evidence identity assets — excluded from both blanket grants and governed as described in [`BRAND_ASSETS.md`](BRAND_ASSETS.md), the [Trademarks Policy](https://macro-evidence.com/trademarks), and applicable law;
-- third-party material — retained under its applicable upstream terms, with relevant provenance in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-
-The production build exposes the corresponding first-party orientation at `/licensing` and carries the applicable license texts under `/licenses/`.
+This repository uses more than one license. The [licensing map](LICENSING.md) lists the license for each layer of content, and the [third-party notices](THIRD_PARTY_NOTICES.md) list material from third parties.
