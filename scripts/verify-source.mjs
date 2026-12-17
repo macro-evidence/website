@@ -43,6 +43,7 @@ const requiredFiles = [
   'README.md',
   'BRAND_ASSETS.md',
   'LICENSING.md',
+  'NOTICE',
   'THIRD_PARTY_NOTICES.md',
   'LICENSE',
   'LICENSE-CC-BY-SA-4.0',
@@ -117,6 +118,20 @@ const requiredFiles = [
   'guides/release-and-deployment.md',
 ];
 for (const path of requiredFiles) await mustExist(join(root, path), path);
+
+// NOTICE names the project and the holder in two lines. The first line is the
+// project name. The second line is "Copyright", the year and the holder.
+const noticeLines = (await readFile(join(root, 'NOTICE'), 'utf8'))
+  .split(/\r?\n/)
+  .filter((line, index, all) => index < all.length - 1 || line !== '');
+if (
+  noticeLines.length !== 2 ||
+  noticeLines[0] !== 'Macro Evidence Website' ||
+  !/^Copyright \d{4} Macro Evidence$/.test(noticeLines[1])
+)
+  throw new Error(
+    'NOTICE must hold two lines: "Macro Evidence Website" and "Copyright <year> Macro Evidence".',
+  );
 
 const repoFiles = await walk(root);
 const sourceFiles = repoFiles.filter(

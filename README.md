@@ -56,6 +56,7 @@ website/
 ├── LICENSE-CC-BY-3.0        CC BY 3.0 legal code
 ├── LICENSE-CC-BY-SA-4.0     CC BY-SA 4.0 legal text
 ├── LICENSING.md             Licensing boundaries
+├── NOTICE                   Project name and copyright line
 ├── README.md                This file
 ├── THIRD_PARTY_NOTICES.md   Third-party material and its provenance
 ├── astro.config.mjs         Astro configuration
