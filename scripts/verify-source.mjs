@@ -985,11 +985,19 @@ for (const rel of ['LICENSING.md', 'THIRD_PARTY_NOTICES.md']) {
 // An entry in CHANGELOG.md has the date of the deployment as its heading
 // (YYYY-MM-DD, with .2 or .3 for a later deployment on the same day), newest
 // first, and groups its changes under the three headings that the release
-// guide names.
+// guide names. A line under Site or Structure starts with one verb and ends
+// with a link to its pull request, then optionally names an external
+// contributor. A line under Policy documents links the changelog of a
+// policy document.
 const changelogLines = (await readFile(join(root, 'CHANGELOG.md'), 'utf8'))
   .split(/\r?\n/)
   .map((line, index) => ({ line, number: index + 1 }));
+const changeLine =
+  /^- (?:Add|Change|Fix|Remove|Security) .+ \(\[#(\d+)\]\(https:\/\/github\.com\/macro-evidence\/website\/pull\/(\d+)\)\)(?: by \[@([A-Za-z0-9-]+)\]\(https:\/\/github\.com\/([A-Za-z0-9-]+)\))?$/;
+const policyLine =
+  /^- \[[^\]]+\]\(https:\/\/macro-evidence\.com\/[^)\s]+#changelog\): .+$/;
 let previousRelease = null;
+let currentGroup = null;
 for (const { line, number } of changelogLines) {
   if (/^## /.test(line)) {
     const release = line.slice(3);
@@ -1002,12 +1010,56 @@ for (const { line, number } of changelogLines) {
         `CHANGELOG.md:${number} entries must be newest first: ${release} follows ${previousRelease}.`,
       );
     previousRelease = release;
-  } else if (
-    /^### /.test(line) &&
-    !['### Site', '### Structure', '### Policy documents'].includes(line)
-  )
+    currentGroup = null;
+  } else if (/^### /.test(line)) {
+    if (!['### Site', '### Structure', '### Policy documents'].includes(line))
+      throw new Error(
+        `CHANGELOG.md:${number} group must be Site, Structure or Policy documents.`,
+      );
+    currentGroup = line.slice(4);
+  } else if (currentGroup !== null && line.trim() !== '') {
+    if (currentGroup === 'Policy documents') {
+      if (!policyLine.test(line))
+        throw new Error(
+          `CHANGELOG.md:${number} a Policy documents line must be "- [Title](https://macro-evidence.com/<path>#changelog): text".`,
+        );
+    } else {
+      const match = changeLine.exec(line);
+      if (!match)
+        throw new Error(
+          `CHANGELOG.md:${number} a line must start with Add, Change, Fix, Remove or Security, and end with a link to its pull request.`,
+        );
+      if (match[1] !== match[2])
+        throw new Error(
+          `CHANGELOG.md:${number} the pull request number must match its link.`,
+        );
+      if (match[3] !== undefined && match[3] !== match[4])
+        throw new Error(
+          `CHANGELOG.md:${number} the GitHub username must match its link.`,
+        );
+    }
+  } else if (currentGroup === null && /^- /.test(line)) {
+    throw new Error(`CHANGELOG.md:${number} a line must be inside a group.`);
+  }
+}
+// The sentence that says no release exists goes with the first entry, and it
+// stays while there is no entry. The release guide holds the same sentence.
+const noRelease = 'No release has been published yet';
+const noReleaseFiles = {
+  'CHANGELOG.md': changelogLines.map(({ line }) => line).join('\n'),
+  'guides/release-and-deployment.md': await readFile(
+    join(root, 'guides', 'release-and-deployment.md'),
+    'utf8',
+  ),
+};
+for (const [file, text] of Object.entries(noReleaseFiles)) {
+  if (previousRelease !== null && text.includes(noRelease))
     throw new Error(
-      `CHANGELOG.md:${number} group must be Site, Structure or Policy documents.`,
+      `${file} must not say "${noRelease}" now that CHANGELOG.md has an entry.`,
+    );
+  if (previousRelease === null && !text.includes(noRelease))
+    throw new Error(
+      `${file} must say "${noRelease}" while CHANGELOG.md has no entry.`,
     );
 }
 

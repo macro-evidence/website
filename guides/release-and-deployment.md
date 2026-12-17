@@ -88,26 +88,39 @@ Each release has one entry in [`CHANGELOG.md`](../CHANGELOG.md), newest first. T
 
 ### Site
 
-- A change that visitors receive, including a dependency update that changes the built output.
+- Change a page that visitors read. ([#123](https://github.com/macro-evidence/website/pull/123))
 
 ### Structure
 
-- A change to the layout, documentation, checks or tooling of the repository.
+- Add a check to the release gate. ([#124](https://github.com/macro-evidence/website/pull/124)) by [@contributor](https://github.com/contributor)
 
 ### Policy documents
 
 - [Document title](https://macro-evidence.com/<path>#changelog): the version that the document now carries.
 ```
 
-Omit a group that has no change. A policy document keeps its own changelog, so the entry links it and does not copy its text. The entry holds neither the Version ID nor the commit, because both are known only after the deployment. The release notes hold them.
+Site holds a change that visitors receive, including a dependency update that changes the built output. Structure holds a change to the layout, documentation, checks or tooling of the repository. Omit a group that has no change. A policy document keeps its own changelog, so the entry links it and does not copy its text. The entry holds neither the Version ID nor the commit, because both are known only after the deployment. The release notes hold them.
+
+The date in the heading is the local date of the maintainer on the day of the deployment.
+
+#### Entry lines
+
+A line under Site or Structure follows these rules:
+
+- It starts with one verb: Add, Change, Fix, Remove or Security.
+- It ends with a link to the pull request that made the change.
+- For a change from an external contributor, it then names the public GitHub username of the contributor, as a link to the profile. It names no one if the contributor asked not to be named. It never gives a legal name.
+- For a Dependabot update, it names no one.
+
+Naming a contributor is the practice of the maintainers. It is not a promise to a contributor, and no policy or guide of this repository makes one.
 
 ### Procedure
 
 Follow the steps in order.
 
-1. Write the entry in a pull request and merge it. The entry covers the changes since the previous release.
+1. Write the entry in a pull request and merge it on the day of the deployment. The entry covers the changes since the previous release. If the deployment moves to another day, correct the heading in a new pull request before the deployment. For the first entry, also remove the sentence that starts with "No release" from `CHANGELOG.md` and from the Releases section of this guide.
 
-2. Deploy and check the site with the steps of [Deployment](#deployment). Keep the commit from step 3 and the Version ID from step 6.
+2. Deploy the merge commit of the entry and check the site with the steps of [Deployment](#deployment). Keep the commit from step 3 and the Version ID from step 6.
 
 3. Create a signed tag on that commit and verify the signature. Use the release name as the tag name:
 
@@ -121,22 +134,37 @@ Follow the steps in order.
    git push origin <name>
    ```
 
-5. Create the release from the tag. The notes hold the full commit, the Version ID and a link to the changelog:
+5. Create the release from the tag as a draft. The notes hold the groups and lines of the changelog entry, copied without change, then the full commit, the Version ID and a link to the changelog at the tag:
 
    ```bash
-   gh release create <name> --verify-tag --title "<name>" --notes-file - <<'EOF'
+   gh release create <name> --verify-tag --draft --title "<name>" --notes-file - <<'EOF'
+   <the groups and lines of the changelog entry>
+
    Commit: <full commit hash>
    Wrangler Version ID: <Version ID>
-   Changelog: https://github.com/macro-evidence/website/blob/main/CHANGELOG.md
+   Changelog: https://github.com/macro-evidence/website/blob/<name>/CHANGELOG.md
    EOF
    ```
 
-Do not move or delete a release tag. A correction is a new release.
+6. Check the draft on the Releases page of the repository against the entry. Then publish it:
+
+   ```bash
+   gh release edit <name> --draft=false
+   ```
+
+Immutable releases are enabled for this repository. They protect the tag and the assets of a release only after it is published. A draft stays editable, so check it before you publish it.
+
+The changelog owns the text of the entry. The release notes are a copy that is fixed at publication.
+
+Do not move or delete a release tag. A correction is a new release. A rollback is not a release. Record it in the entry of the next release.
 
 ### To verify at the first release
 
 These points are not verified yet. Verify each before the first release and update this guide with the result:
 
-- Whether immutable releases are available for this repository, and how a maintainer enables them before the release is published.
 - Whether the repository rules allow a maintainer to push a tag, and whether they require a signature on a tag.
 - Which signing method `git tag -s` uses for the maintainer, and that GitHub shows the tag as verified.
+- Whether `gh release view <name>` finds a draft by its tag, and whether `gh release edit <name> --draft=false` publishes it.
+- Whether the notes of a release can be edited after publication, now that releases are immutable.
+- Whether a link text `@username` in the notes sends a notification to that user.
+- Whether `--latest` marks a release with a date as its name as the latest release.
