@@ -4,9 +4,9 @@ title: "Governance & Decision-Making Charter"
 kicker: "Governance"
 lead: "How Macro Evidence evaluates, records and approves organization-wide decisions."
 description: "The Macro Evidence Governance & Decision-Making Charter: decision criteria, execution model, review cadence, decision records, hierarchy and versioning."
-version: 1.0.0
+version: 1.0.1
 status: Active
-updated: 2026-12-05
+updated: 2026-12-19
 ---
 
 ## 1. Purpose
@@ -57,7 +57,7 @@ Non-trivial technical and organizational decisions are recorded as Architecture 
 
 Repository-specific decisions live in that repository's own `decisions/` directory and form that repository's decision series. Decisions that genuinely apply across multiple repositories or to Macro Evidence's organization-level structure form the Governance decision series and are published under [Governance decisions](/governance/decisions).
 
-The organization-wide ADR contract, including placement, numbering within each decision series, filenames, references across decision series, lifecycle metadata, required sections, decision-boundary grammar, and index responsibilities, is defined in [Documentation Standards](/governance/documentation-standards) §5. Repository indexes may add local orientation, but they must not redefine that shared contract.
+The organization-wide ADR contract, including placement, numbering within each decision series, filenames, references across decision series, lifecycle metadata, required sections, decision-boundary grammar, and index responsibilities, is defined in [Documentation Standards §5](/governance/documentation-standards#5-architecture-decision-records). Repository indexes may add local orientation, but they must not redefine that shared contract.
 
 An ADR is not required for every implementation detail. Use an ADR when the decision has durable architectural, public-interface, policy, rights, governance, or cross-cutting consequences, or when the cost of later rediscovery would be material.
 
@@ -96,6 +96,10 @@ When one release contains changes of different levels, use the highest applicabl
 Governance documents are never silently modified.
 
 ## Changelog
+
+### 1.0.1 (2026-12-19)
+
+- PATCH. Corrects a link. The reference to Documentation Standards section 5 in section 5 of this document now opens that section.
 
 ### 1.0.0 (2026-12-05)
 
