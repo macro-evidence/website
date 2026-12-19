@@ -4,9 +4,9 @@ title: Documentation Standards
 kicker: Governance
 lead: How Macro Evidence owns, writes, versions and records its documentation and decisions.
 description: "The Macro Evidence Documentation Standards: writing principles, ownership, lifecycle and versioning, decision records, formatting, naming and commit conventions."
-version: 1.0.0
+version: 1.1.0
 status: Active
-updated: 2026-12-08
+updated: 2026-12-20
 ---
 
 ## 1. Principle
@@ -49,17 +49,19 @@ A subject should have one canonical owner at a given scope. Other documents may 
 
 Current-state supporting documents are revised in place, with repository history providing chronology. Documents whose policy or governance state must be independently auditable use explicit version/status metadata and changelogs.
 
+In these Standards and in the other governance and policy documents, a released version is a version of a document that is published in canonical repository history. The release history of a document is the list of its released versions in its changelog. Neither term refers to a release of the website, which is a deployed build recorded in the changelog of the website repository.
+
 For independently versioned governance and policy documents:
 
-- the title is followed by one version/status block, a blockquote in Markdown. A published page may show it on two lines;
-- the last-updated date in that block is the date of the last change to the text of the document. A change to format only does not move it;
-- `## Changelog` contains one level-three heading per released version in the form `### MAJOR.MINOR.PATCH (YYYY-MM-DD)`, newest first;
-- each release heading is followed by a bulleted summary whose first bullet states the change class (`MAJOR`, `MINOR`, or `PATCH`) and a concise rationale under the owning policy's definitions, and whose later bullets record notable changes rather than commit history; an initial release states "Initial version." in place of a change class;
-- historical entries are not rewritten to adopt this order unless a factual defect makes correction necessary;
-- only a version actually published in canonical repository history enters the changelog as a released version;
-- an unreleased revision uses explicit candidate/not-active metadata and, if a change summary is useful, records it under `## Candidate changes for MAJOR.MINOR.PATCH` outside the released changelog;
-- uncommitted candidate numbering does not create release history; and
-- on publication, the approved candidate summary becomes the dated changelog entry and candidate/not-active metadata is removed.
+- The title is followed by one version/status block, a blockquote in Markdown. A published page may show it on two lines.
+- The last-updated date in that block is the date of the last change to the text of the document. A change to format only does not move it.
+- `## Changelog` contains one level-three heading per released version in the form `### MAJOR.MINOR.PATCH (YYYY-MM-DD)`, newest first.
+- Each release heading is followed by a bulleted summary. The first bullet states the change class (`MAJOR`, `MINOR`, or `PATCH`) and a concise rationale under the owning policy's definitions. Later bullets record notable changes rather than commit history. An initial release states "Initial version." in place of a change class.
+- Historical entries are not rewritten to adopt this order unless a factual defect makes correction necessary.
+- Only a version actually published in canonical repository history enters the changelog as a released version.
+- An unreleased revision uses explicit candidate/not-active metadata and, if a change summary is useful, records it under `## Candidate changes for MAJOR.MINOR.PATCH` outside the released changelog.
+- Uncommitted candidate numbering does not create release history.
+- On publication, the approved candidate summary becomes the dated changelog entry and candidate/not-active metadata is removed.
 
 Where Semantic Versioning is used for governance documents, the owning policy defines the meaning of `MAJOR`, `MINOR`, and `PATCH`.
 
@@ -245,7 +247,28 @@ Commit guidelines:
 
 A commit body, where one is used, is a list of bullets. Each bullet starts with a capital letter, is in the present tense and ends with a full stop. The subject line stays lowercase after the type and any scope.
 
+A squash-merge commit message may end with attribution trailers, after the bullets and a blank line. The pull request author lists in the pull request description the people to credit, and a maintainer adds the trailers when the pull request is merged. These trailers are used:
+
+- `Co-authored-by:` credits a person who worked on the change jointly with the author. The author decides whom to list, and each person listed consents to being listed. The contribution of a listed person is covered by the [Contribution Policy](/contribute) in the same way as the author's.
+- `Reported-by:` credits a person who reported the problem that the change fixes, including a security report after its disclosure. A maintainer may ask the reporter whether to add the trailer.
+- `Suggested-by:` credits a person who proposed the change, for example in a feature request. A maintainer may ask the person whether to add the trailer.
+- `Reviewed-by:` names a maintainer, other than the author, who reviewed the pull request.
+
+A trailer names a person by name and email address. The GitHub noreply address is recommended. A person may give another address for the trailer, and that address is used as given.
+
+`Signed-off-by:` is not part of these conventions. A trailer that a tool adds, such as the trailers on a Dependabot commit, is kept. A person who edits such a change may be credited with a `Co-authored-by:` trailer in addition.
+
+The Verification and Documentation sections of a pull request description are easier to read as bullets. This is a recommendation, not a requirement.
+
 ## Changelog
+
+### 1.1.0 (2026-12-20)
+
+- MINOR. Adds attribution trailers to the commit conventions in section 9, a new capability.
+- Allows `Co-authored-by:`, `Reported-by:`, `Suggested-by:` and `Reviewed-by:` trailers on squash-merge commits. `Signed-off-by:` is not part of the conventions. Trailers that a tool adds are kept.
+- Defines "released version" and "release history" in section 4, to separate them from a release of the website.
+- Recommends bullets for the Verification and Documentation sections of a pull request description.
+- Rewrites the changelog rule list in section 4 as full sentences. The rule is unchanged.
 
 ### 1.0.0 (2026-12-08)
 
