@@ -33,7 +33,7 @@ The `kind` field decides the other fields and the status block that the page sho
 
 1. Choose the kind and create the file at the path of its address.
 2. Write the frontmatter and the text.
-3. For a `policy` document, end the file with `## Changelog`. The first entry is `### MAJOR.MINOR.PATCH (YYYY-MM-DD)` and matches `version` and `updated`. An initial release states "Initial version."; a later release starts with its change class and rationale ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards#4-document-lifecycle-and-versioning)).
+3. For a `policy` document, end the file with `## Changelog`. The first entry is `### MAJOR.MINOR.PATCH (YYYY-MM-DD)` and matches `version` and `updated`. The entry for an initial version states "Initial version."; the entry for a later version starts with its change class and rationale ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards#4-document-lifecycle-and-versioning)).
 4. Add the address to `baseRoutes` in `scripts/verify-dist.mjs`. A route that script does not list fails the release verification. Add it to `docKinds` in `scripts/verify-source.mjs` to fix its kind.
 5. List it where its section lists its documents. A Governance decision needs a link in `src/pages/governance/decisions/index.astro`. A contributor agreement document needs a link in the agreements index.
 6. Run `npm run release:verify`.
@@ -44,4 +44,4 @@ The `kind` field decides the other fields and the status block that the page sho
 
 ## Version rule
 
-A change to the text of a policy document is a new release: raise `version` by the level the owning policy defines, set `updated` to the date of the change, and add a dated changelog entry. For the foundational documents the levels are in the [Governance & Decision-Making Charter](https://macro-evidence.com/governance/decision-making). A change to format only does not move the date ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards#4-document-lifecycle-and-versioning)). Interface pages, plain documents, the README, the guides, and other repository files carry no version.
+A change to the text of a policy document is a new version: raise `version` by the level the owning policy defines, set `updated` to the date of the change, and add a dated changelog entry. For the foundational documents the levels are in the [Governance & Decision-Making Charter](https://macro-evidence.com/governance/decision-making). A change to format only does not move the date ([Documentation Standards §4](https://macro-evidence.com/governance/documentation-standards#4-document-lifecycle-and-versioning)). Interface pages, plain documents, the README, the guides, and other repository files carry no version.
