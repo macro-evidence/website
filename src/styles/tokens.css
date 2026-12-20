@@ -4,6 +4,7 @@
   --color-dark: #050816;
   --color-white: #ffffff;
   --accent-text: var(--color-primary);
+  --link-text: var(--color-primary);
   --page-bg: #f8fafc;
   --page-text: #050816;
   --surface: #ffffff;
@@ -42,6 +43,7 @@
     --surface-soft: #0a1020;
     --muted: rgba(248, 250, 252, 0.72);
     --accent-text: #7194b3;
+    --link-text: #4da3ff;
     --subtle: rgba(248, 250, 252, 0.13);
     --subtle-strong: rgba(248, 250, 252, 0.28);
     --control-border: rgba(248, 250, 252, 0.35);
@@ -53,6 +55,7 @@
 
 :root[data-theme='light'] {
   --accent-text: var(--color-primary);
+  --link-text: var(--color-primary);
   --page-bg: #f8fafc;
   --page-text: #050816;
   --surface: #ffffff;
@@ -74,6 +77,7 @@
   --surface-soft: #0a1020;
   --muted: rgba(248, 250, 252, 0.72);
   --accent-text: #7194b3;
+  --link-text: #4da3ff;
   --subtle: rgba(248, 250, 252, 0.13);
   --subtle-strong: rgba(248, 250, 252, 0.28);
   --control-border: rgba(248, 250, 252, 0.35);

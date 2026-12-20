@@ -39,6 +39,13 @@ a {
   }
 }
 
+/* Links in policy pages take the link colour and keep the underline, because the body text of a policy page has the
+   same colour as its links. Links on the other pages, and the header, footer and navigation links, keep their own
+   styles. */
+.policy-page a {
+  color: var(--link-text);
+}
+
 /* Firefox's opaque light-theme selection can obscure tightly set display glyphs when adjacent line boxes overlap.
    Main content therefore keeps a translucent selection with the originating foreground. Fixed brand-blue chrome
    uses a stronger light selection pair so selected navigation and Theme text remain visibly selected. */
