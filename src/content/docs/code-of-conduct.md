@@ -1,6 +1,6 @@
 ---
 kind: plain
-title: "Contributor Covenant 3.0 Code of Conduct"
+title: "Code of Conduct"
 kicker: "Participation"
 lead: "The standards of conduct that apply in Macro Evidence community spaces."
 description: "The Macro Evidence Code of Conduct: community standards, how to report an issue, how harm is addressed and where the policy applies. Adapted from Contributor Covenant 3.0."
@@ -49,7 +49,9 @@ We agree to restrict the following behaviors in our community. Instances, threat
 
 Tensions can occur between community members even when they are trying their best to collaborate. Not every conflict represents a code of conduct violation, and this Code of Conduct reinforces encouraged behaviors and norms that can help avoid conflicts and minimize harm.
 
-When an incident does occur, it is important to report it promptly. Possible violations should be reported privately to [hello@macro-evidence.com](mailto:hello@macro-evidence.com). Do not submit sensitive conduct reports through public issues, discussions, or pull requests.
+When an incident does occur, it is important to report it promptly. Possible violations should be reported privately to [hello@macro-evidence.com](mailto:hello@macro-evidence.com). Where the [Community spaces](/community-spaces) page lists a private message route for a space, such as Reddit modmail, a report may be sent through that route instead. Do not submit sensitive conduct reports through public issues, discussions, pull requests, posts, or comments.
+
+If a report concerns the person who reviews reports for Macro Evidence, do not send it to that person. Send it to the platform where the conduct occurred, using that platform's own reporting tools. Macro Evidence cannot offer independent review of such a report at its current capacity.
 
 Include enough information to understand what occurred, such as relevant dates, links, messages, screenshots, community spaces involved, and other context that may assist review. Do not send unrelated personal information or live credentials.
 
