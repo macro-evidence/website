@@ -108,6 +108,7 @@ const requiredFiles = [
   'src/content/docs/governance/decisions/0012-define-github-contributor-rights-enforcement-architecture.md',
   'src/content/docs/governance/decisions/0013-consolidate-governance-publication-into-the-website-repository.md',
   'src/content/docs/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository.md',
+  'src/content/docs/governance/decisions/0015-publish-the-code-of-conduct-in-full-only-on-the-website.md',
   'src/pages/security.astro',
   'src/pages/licensing.astro',
   'src/styles/global.css',

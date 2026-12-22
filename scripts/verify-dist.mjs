@@ -82,6 +82,7 @@ const baseRoutes = [
   '/governance/decisions/0012-define-github-contributor-rights-enforcement-architecture',
   '/governance/decisions/0013-consolidate-governance-publication-into-the-website-repository',
   '/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository',
+  '/governance/decisions/0015-publish-the-code-of-conduct-in-full-only-on-the-website',
   '/legal/contributor-agreements',
   '/legal/contributor-agreements/icla',
   '/legal/contributor-agreements/ecla',
