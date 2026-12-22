@@ -18,7 +18,7 @@ This repository owns the first-party organization website: routes, components, s
 
 [Macro Data Observatory (MDO)](https://github.com/macro-evidence/macro-data-observatory) is a separate product surface. Until a first-party MDO product site is deployed and verified, the organization website routes visitors to MDO's public GitHub repository without duplicating volatile product documentation, provider inventories, APIs, catalogue behavior, or future product interfaces.
 
-Records that another repository owns stay there. [`macro-evidence/.github`](https://github.com/macro-evidence/.github) holds the organization-wide GitHub community-health files: issue forms, the pull-request template, the organization profile, a copy of the Code of Conduct, and short files that point to this website. MDO holds its own technical documentation and decisions. The website links to those records and does not mirror them. The build, CI and serving never fetch another Macro Evidence repository.
+Records that another repository owns stay there. [`macro-evidence/.github`](https://github.com/macro-evidence/.github) holds the organization-wide GitHub community-health files: issue forms, the pull-request template, the organization profile, a pointer to the Code of Conduct, and short files that point to this website. MDO holds its own technical documentation and decisions. The website links to those records and does not mirror them. The build, CI and serving never fetch another Macro Evidence repository.
 
 | Subject | Where it lives |
 | --- | --- |

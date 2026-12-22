@@ -4,9 +4,9 @@ title: Documentation Standards
 kicker: Governance
 lead: How Macro Evidence owns, writes, versions and records its documentation and decisions.
 description: "The Macro Evidence Documentation Standards: writing principles, ownership, lifecycle and versioning, decision records, formatting, naming and commit conventions."
-version: 1.1.0
+version: 1.1.1
 status: Active
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 ## 1. Principle
@@ -37,6 +37,7 @@ Public documentation must also be understandable from the public record itself. 
 | Repository-specific Architecture Decision Records (ADRs) | That repository's own `decisions/` |
 | Cross-cutting Architecture Decision Records (ADRs): the Governance decision series | [Governance decisions](/governance/decisions) |
 | Trademark, brand, and organizational identity policy | [Trademarks Policy](/trademarks) |
+| Code of Conduct and the list of community spaces | [Code of Conduct](/code-of-conduct) and [Community spaces](/community-spaces) |
 | Organization-wide contribution participation, acceptance, and contributor-rights policy | [Contribution Policy](/contribute) |
 | Contributor-agreement legal forms, execution process, privacy notice, third-party-material process, and provenance | [Contributor agreements](/legal/contributor-agreements) |
 | Organization-wide GitHub community-health files | [`macro-evidence/.github`](https://github.com/macro-evidence/.github) |
@@ -261,6 +262,10 @@ A trailer names a person by name and email address. The GitHub noreply address i
 The Verification and Documentation sections of a pull request description are easier to read as bullets. This is a recommendation, not a requirement.
 
 ## Changelog
+
+### 1.1.1 (2026-12-22)
+
+- PATCH. Names the owner of the Code of Conduct and of the list of community spaces in section 3. No rule changes.
 
 ### 1.1.0 (2026-12-20)
 

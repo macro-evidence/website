@@ -120,6 +120,7 @@ Interface pages are Astro pages in `src/pages`. Documents are Markdown files in 
 | `/contribute/guide` | Plain document | Contribution guide |
 | `/trademarks` | Policy document | Trademarks Policy |
 | `/code-of-conduct` | Plain document | Code of Conduct |
+| `/community-spaces` | Plain document | Community spaces |
 | `/legal/contributor-agreements` | Plain document | Index of the contributor agreement documents |
 | `/legal/contributor-agreements/NAME` | Policy document | One page for each agreement form or related document |
 

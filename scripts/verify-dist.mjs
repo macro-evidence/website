@@ -60,6 +60,7 @@ const baseRoutes = [
   '/about',
   '/brand-assets',
   '/code-of-conduct',
+  '/community-spaces',
   '/contact',
   '/contribute',
   '/contribute/guide',
