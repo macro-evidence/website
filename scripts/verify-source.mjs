@@ -65,6 +65,7 @@ const requiredFiles = [
   'public/theme.js',
   'public/.well-known/security.txt',
   'scripts/copy-license-files.mjs',
+  'scripts/verify-toolchain.mjs',
   'scripts/verify-source.mjs',
   'scripts/verify-links.mjs',
   'scripts/verify-assets.mjs',
@@ -404,14 +405,20 @@ for (const field of ['name', 'version', 'license']) {
   if (lockRoot[field] !== packageJson[field])
     throw new Error(`package-lock root ${field} must match package.json.`);
 }
-const npmBaseline = '12.2.3';
-if (packageJson.packageManager !== `npm@${npmBaseline}`)
-  throw new Error('Unexpected packageManager baseline.');
+const nodeBaseline = (await readFile(join(root, '.nvmrc'), 'utf8')).trim();
+if (!/^\d+\.\d+\.\d+$/.test(nodeBaseline))
+  throw new Error('.nvmrc must contain an exact Node.js version pin.');
+const npmBaseline = /^npm@(\d+\.\d+\.\d+)$/.exec(
+  packageJson.packageManager ?? '',
+)?.[1];
+if (!npmBaseline) throw new Error('packageManager must pin npm as npm@x.y.z.');
 if (
-  packageJson.engines?.node !== '26.15.1' ||
+  packageJson.engines?.node !== nodeBaseline ||
   packageJson.engines?.npm !== npmBaseline
 )
-  throw new Error('Unexpected Node/npm release baseline.');
+  throw new Error(
+    'package.json engines must match .nvmrc and the packageManager field.',
+  );
 for (const dependencyGroup of ['dependencies', 'devDependencies']) {
   for (const [name, version] of Object.entries(
     packageJson[dependencyGroup] ?? {},
@@ -504,6 +511,7 @@ if (
     'Prettier must keep repository JSONC files warning-free by disabling trailing commas for JSONC.',
   );
 for (const [name, expected] of Object.entries({
+  'verify:toolchain': 'node scripts/verify-toolchain.mjs',
   'verify:source': 'node scripts/verify-source.mjs',
   'verify:links': 'node scripts/verify-links.mjs',
   'verify:assets': 'node scripts/verify-assets.mjs',
@@ -567,8 +575,6 @@ if (
   throw new Error('npm lifecycle-script allowlist drifted.');
 }
 
-const nvmrc = (await readFile(join(root, '.nvmrc'), 'utf8')).trim();
-if (nvmrc !== '26.15.1') throw new Error(`Unexpected .nvmrc value: ${nvmrc}`);
 const npmrc = await readFile(join(root, '.npmrc'), 'utf8');
 for (const required of [
   'strict-allow-scripts=true',
@@ -928,12 +934,12 @@ const verificationWorkflow = await readFile(
   'utf8',
 );
 for (const required of [
-  `npm install --global npm@${npmBaseline} --ignore-scripts`,
-  `test "$(npm --version)" = "${npmBaseline}"`,
+  `npm install --global "$(node --print "require('./package.json').packageManager")" --ignore-scripts`,
+  'run: npm run verify:toolchain',
 ]) {
   if (!verificationWorkflow.includes(required))
     throw new Error(
-      `Verification workflow must pin the npm baseline: ${required}`,
+      `Verification workflow must keep the toolchain step: ${required}`,
     );
 }
 

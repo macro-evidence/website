@@ -16,6 +16,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
+    "verify:toolchain": "node scripts/verify-toolchain.mjs",
     "verify:source": "node scripts/verify-source.mjs",
     "verify:links": "node scripts/verify-links.mjs",
     "verify:assets": "node scripts/verify-assets.mjs",
