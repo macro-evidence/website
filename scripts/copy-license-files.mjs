@@ -46,7 +46,7 @@ if (
 const packageManifest = JSON.parse(await readFile(packageManifestPath, 'utf8'));
 if (
   packageManifest.name !== '@fontsource-variable/inter' ||
-  packageManifest.version !== '5.3.0' ||
+  packageManifest.version !== '5.3.2' ||
   packageManifest.license !== 'OFL-1.1'
 ) {
   throw new Error(
@@ -78,7 +78,7 @@ for (const required of [
   }
 }
 
-const interNotice = `Inter\n\nPackage: @fontsource-variable/inter@5.3.0\nUpstream attribution (verbatim from package metadata):\n${attribution}\n\nLicense: SIL Open Font License 1.1 (OFL-1.1)\nSee inter-OFL-1.1.txt in this directory for the exact bundled license text.\n`;
+const interNotice = `Inter\n\nPackage: @fontsource-variable/inter@5.3.2\nUpstream attribution (verbatim from package metadata):\n${attribution}\n\nLicense: SIL Open Font License 1.1 (OFL-1.1)\nSee inter-OFL-1.1.txt in this directory for the exact bundled license text.\n`;
 
 await mkdir(distLicenses, { recursive: true });
 await copyFile(apacheSource, apacheTarget);

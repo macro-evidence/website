@@ -594,7 +594,7 @@ const interNoticePath = join(dist, 'licenses', 'inter-NOTICE.txt');
 await mustExist(interNoticePath, 'licenses/inter-NOTICE.txt');
 const interNotice = await readFile(interNoticePath, 'utf8');
 for (const required of [
-  'Package: @fontsource-variable/inter@5.3.0',
+  'Package: @fontsource-variable/inter@5.3.2',
   'Upstream attribution (verbatim from package metadata):',
   'Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)',
   'License: SIL Open Font License 1.1 (OFL-1.1)',
