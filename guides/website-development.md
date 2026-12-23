@@ -4,7 +4,7 @@ For engineers who build, run and change the website. Back to the [guides index](
 
 ## Toolchain and local development
 
-The runtime versions are exact pins. [`.nvmrc`](../.nvmrc) names the Node.js version. The `engines` field of [`package.json`](../package.json) names the Node.js and npm versions, and its `packageManager` field names the npm version. The source verification checks each of these pins and the npm pin in the CI workflow, and npm refuses to install under other versions (`engine-strict` in [`.npmrc`](../.npmrc)).
+The runtime versions are exact pins. [`.nvmrc`](../.nvmrc) names the Node.js version. The `engines` field of [`package.json`](../package.json) names the Node.js and npm versions, and its `packageManager` field names the npm version. The source verification checks that these pins agree and that the CI workflow reads them, and npm refuses to install under other versions (`engine-strict` in [`.npmrc`](../.npmrc)).
 
 Direct framework, compiler, build, and other package dependencies are exact-pinned in [`package.json`](../package.json); [`package-lock.json`](../package-lock.json) is the authoritative resolved dependency graph. Use `npm ci` for a clean reproducible install rather than independently selecting dependency versions. npm dependency install scripts are deny-by-default; reviewed exceptions are declared in `package.json`.
 
@@ -12,13 +12,10 @@ The Markdown processor (`satteri` with `@astrojs/markdown-satteri`) is exact-pin
 
 The build emits Inter as a first-party static webfont. Its exact package identity, license, integrity, and upstream attribution are recorded in [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md); visitors do not contact a third-party font host.
 
-Compare your Node.js and npm versions with the pins. The command prints the pins first, then your versions:
+Compare your Node.js and npm versions with the pins:
 
 ```bash
-cat .nvmrc
-node --print "require('./package.json').packageManager"
-node --version
-npm --version
+npm run verify:toolchain
 ```
 
 If you use nvm, install the Node.js version that `.nvmrc` names:
