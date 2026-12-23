@@ -31,7 +31,7 @@ jobs:
       - name: Verify toolchain
         shell: bash
         run: |
-          test "$(node --version)" = "v24.22.1"
+          test "$(node --version)" = "v26.15.1"
           test "$(npm --version)" = "12.2.3"
 
       - name: Install locked dependencies

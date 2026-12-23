@@ -408,7 +408,7 @@ const npmBaseline = '12.2.3';
 if (packageJson.packageManager !== `npm@${npmBaseline}`)
   throw new Error('Unexpected packageManager baseline.');
 if (
-  packageJson.engines?.node !== '24.22.1' ||
+  packageJson.engines?.node !== '26.15.1' ||
   packageJson.engines?.npm !== npmBaseline
 )
   throw new Error('Unexpected Node/npm release baseline.');
@@ -568,7 +568,7 @@ if (
 }
 
 const nvmrc = (await readFile(join(root, '.nvmrc'), 'utf8')).trim();
-if (nvmrc !== '24.22.1') throw new Error(`Unexpected .nvmrc value: ${nvmrc}`);
+if (nvmrc !== '26.15.1') throw new Error(`Unexpected .nvmrc value: ${nvmrc}`);
 const npmrc = await readFile(join(root, '.npmrc'), 'utf8');
 for (const required of [
   'strict-allow-scripts=true',
