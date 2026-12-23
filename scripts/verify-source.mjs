@@ -441,6 +441,14 @@ if (packageJson.overrides?.['css-what'] !== '8.1.0')
   throw new Error(
     'The reviewed css-what security override must remain pinned to 8.1.0.',
   );
+// svgo declares css-select ^6.0.0, which depends on domutils 3. domutils up to
+// 4.0.2 is affected by GHSA-42h4-gpjh-8xhf and related advisories, so only
+// css-select 7.0.0 or later leaves the affected range. Remove the override when
+// svgo depends on css-select 7.0.0 or later without it.
+if (packageJson.overrides?.['css-select'] !== '7.0.0')
+  throw new Error(
+    'The reviewed css-select security override must remain pinned to 7.0.0.',
+  );
 // markdownlint-cli reaches katex through micromark-extension-math, which
 // declares katex ^0.16.0. Advisory GHSA-238p-pmpm-9mq7 affects katex 0.11.0
 // up to 0.18.1, so the override is the only way out of the affected range.
