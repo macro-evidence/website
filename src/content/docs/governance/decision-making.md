@@ -55,9 +55,9 @@ Time-bound or externally dependent claims should be reverified when they materia
 
 Non-trivial technical and organizational decisions are recorded as Architecture Decision Records (ADRs) when preserving the decision boundary, rationale, and consequences will materially help future maintenance or governance.
 
-Repository-specific decisions live in that repository's own `decisions/` directory and form that repository's decision series. Decisions that genuinely apply across multiple repositories or to Macro Evidence's organization-level structure form the Governance decision series and are published under [Governance decisions](/governance/decisions).
+Repository-specific decisions live in that repository's own `decisions/` directory and form that repository's decision series. Decisions that genuinely apply across multiple repositories or to Macro Evidence's organization-level structure form the Governance decision series and are published under [Governance decisions](https://macro-evidence.com/governance/decisions).
 
-The organization-wide ADR contract, including placement, numbering within each decision series, filenames, references across decision series, lifecycle metadata, required sections, decision-boundary grammar, and index responsibilities, is defined in [Documentation Standards §5](/governance/documentation-standards#5-architecture-decision-records). Repository indexes may add local orientation, but they must not redefine that shared contract.
+The organization-wide ADR contract, including placement, numbering within each decision series, filenames, references across decision series, lifecycle metadata, required sections, decision-boundary grammar, and index responsibilities, is defined in [Documentation Standards §5](https://macro-evidence.com/governance/documentation-standards#5-architecture-decision-records). Repository indexes may add local orientation, but they must not redefine that shared contract.
 
 An ADR is not required for every implementation detail. Use an ADR when the decision has durable architectural, public-interface, policy, rights, governance, or cross-cutting consequences, or when the cost of later rediscovery would be material.
 
@@ -67,11 +67,11 @@ Governance documents have explicit precedence within their scopes.
 
 | Level | Canonical document |
 | --- | --- |
-| Organization mission, vision, platform roles, product relationships, durable direction | [Organization & Platform Charter](/governance/organization-charter) |
+| Organization mission, vision, platform roles, product relationships, durable direction | [Organization & Platform Charter](https://macro-evidence.com/governance/organization-charter) |
 | Organization governance and decision-making | This document |
-| Documentation and ADR standards | [Documentation Standards](/governance/documentation-standards) |
-| Organization policies within their defined subjects | [Contribution Policy](/contribute); [Trademarks Policy](/trademarks) |
-| Approved legal instruments and their public operating process | [Contributor agreements](/legal/contributor-agreements) within the scope established by applicable policy and ADRs |
+| Documentation and ADR standards | [Documentation Standards](https://macro-evidence.com/governance/documentation-standards) |
+| Organization policies within their defined subjects | [Contribution Policy](https://macro-evidence.com/contribute); [Trademarks Policy](https://macro-evidence.com/trademarks) |
+| Approved legal instruments and their public operating process | [Contributor agreements](https://macro-evidence.com/legal/contributor-agreements) within the scope established by applicable policy and ADRs |
 | Repository policies and ADRs | Repository-specific governance documents and decisions |
 | Repository implementation and current runtime behavior | Repository documentation, source, configuration, and verified runtime evidence |
 
@@ -81,7 +81,7 @@ When two canonical sources appear to conflict, resolve the conflict by scope, fr
 
 ## 7. Versioning Foundational Documents
 
-This charter, [Organization & Platform Charter](/governance/organization-charter), [Documentation Standards](/governance/documentation-standards), [Contribution Policy](/contribute), and [Trademarks Policy](/trademarks) are versioned independently using Semantic Versioning (`MAJOR.MINOR.PATCH`).
+This charter, [Organization & Platform Charter](https://macro-evidence.com/governance/organization-charter), [Documentation Standards](https://macro-evidence.com/governance/documentation-standards), [Contribution Policy](https://macro-evidence.com/contribute), and [Trademarks Policy](https://macro-evidence.com/trademarks) are versioned independently using Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
 | Version | Meaning |
 | --- | --- |

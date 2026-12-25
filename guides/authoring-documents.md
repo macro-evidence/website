@@ -27,7 +27,7 @@ The `kind` field decides the other fields and the status block that the page sho
 
 - A document contains no raw HTML, JSX, imports, or exports. The build rejects them.
 - The only alert is the `> [!NOTE]` block, which the page shows as a note.
-- Link to another document by its address, for example `/contribute`.
+- Link to a page of the site by its full address, for example `https://macro-evidence.com/contribute`. The build writes it as a path. A link that starts with `/` fails the source check.
 
 ## Add a document
 
@@ -40,7 +40,7 @@ The `kind` field decides the other fields and the status block that the page sho
 
 ## Checks
 
-`npm run lint:markdown` checks Markdown structure. `npm run build` checks the schema, rejects raw HTML and JSX, and runs `verify:source` and `verify:dist`. `verify:source` checks the kind of each document, the one-form rule, the status against the changelog, the decision lifecycle and the indexes. It also rejects an insecure `http://` address, a link with a script or data scheme, and a link with an empty target, outside fenced code blocks. A document that must show such text literally puts it in a fenced code block. `verify:dist` checks the route inventory and the internal links.
+`npm run lint:markdown` checks Markdown structure. `npm run build` checks the schema, rejects raw HTML and JSX, and runs `verify:source` and `verify:dist`. `verify:source` checks the kind of each document, the one-form rule, the status against the changelog, the decision lifecycle and the indexes. It also rejects an insecure `http://` address, a link with a script or data scheme, and a link with an empty target, outside fenced code blocks. In a document it rejects a link that starts with `/`. A document that must show such text literally puts it in a fenced code block. `verify:dist` checks the route inventory and the internal links.
 
 ## Version rule
 

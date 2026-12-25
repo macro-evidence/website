@@ -799,7 +799,7 @@ for (const { id, markdown, frontmatter, field } of decisions) {
         `${id} is superseded in part and must carry one note block.`,
       );
     for (const link of inPart)
-      if (!note.includes(`](${link.href})`))
+      if (!note.includes(`](https://macro-evidence.com${link.href})`))
         throw new Error(`The note of ${id} must link to ${link.href}.`);
   }
   for (const link of [...supersededBy, ...inPart]) {
@@ -820,7 +820,7 @@ const agreementsIndex = await readFile(
 for (const id of Object.keys(docKinds)) {
   const section = 'legal/contributor-agreements/';
   if (!id.startsWith(section) || id === `${section}index`) continue;
-  if (!agreementsIndex.includes(`](/${id})`))
+  if (!agreementsIndex.includes(`](https://macro-evidence.com/${id})`))
     throw new Error(`The contributor agreements index does not list ${id}.`);
 }
 for (const id of Object.keys(docKinds))
@@ -841,6 +841,10 @@ const forbiddenInDocuments = [
   ],
   [/\]\(\s*#?\s*\)/, 'a link with an empty target'],
 ];
+// A published document links a page of this site by its full address, so that
+// the link also works where the source is read. These patterns apply to the
+// documents only; the README and the guides use relative file paths.
+const rootRelativeLinks = [/\]\(\s*<?\//, /^ {0,3}\[[^\]]+\]:\s*<?\//];
 for (const path of repoFiles) {
   const rel = relative(root, path).replaceAll('\\', '/');
   if (!rel.startsWith('src/content/docs/') || !rel.endsWith('.md')) continue;
@@ -854,6 +858,10 @@ for (const path of repoFiles) {
     for (const [pattern, description] of forbiddenInDocuments)
       if (pattern.test(line))
         throw new Error(`${rel}:${index + 1} contains ${description}.`);
+    if (rootRelativeLinks.some((pattern) => pattern.test(line)))
+      throw new Error(
+        `${rel}:${index + 1} contains a link that starts with "/". Use the full https://macro-evidence.com/ address.`,
+      );
   }
 }
 for (const name of ['@astrojs/markdown-satteri', 'satteri'])

@@ -8,7 +8,7 @@ description: "The Macro Evidence community spaces and the private route for repo
 
 ## Where the Code of Conduct applies
 
-The [Code of Conduct](/code-of-conduct) applies in every Macro Evidence community space. This page lists the spaces that Macro Evidence operates and the private route for a report in each space. The list changes when Macro Evidence opens or closes a space.
+The [Code of Conduct](https://macro-evidence.com/code-of-conduct) applies in every Macro Evidence community space. This page lists the spaces that Macro Evidence operates and the private route for a report in each space. The list changes when Macro Evidence opens or closes a space.
 
 ## Spaces
 
@@ -24,4 +24,4 @@ The [Code of Conduct](/code-of-conduct) applies in every Macro Evidence communit
 
 Send a report by email to [hello@macro-evidence.com](mailto:hello@macro-evidence.com) from any space. In the Reddit space, you may use [Reddit modmail for r/macroevidence](https://www.reddit.com/message/compose?to=r/macroevidence) instead.
 
-The [Code of Conduct](/code-of-conduct#reporting-an-issue) states what to include in a report and how Macro Evidence handles it.
+The [Code of Conduct](https://macro-evidence.com/code-of-conduct#reporting-an-issue) states what to include in a report and how Macro Evidence handles it.
