@@ -93,3 +93,29 @@ export const documentElements = defineHastPlugin({
     },
   },
 });
+
+// Authors write a link to a page of this site by its full address, so that the
+// link also works where the Markdown source is read, for example on GitHub.
+// The build writes it as a path, so that local and preview builds stay on their
+// own host. An address that would read as another host stays as it is, and
+// verify-dist then rejects it.
+const SITE_ORIGIN = /^https:\/\/(?:www\.)?macro-evidence\.com(?=[/?#]|$)/i;
+
+export function toSiteAddress(href) {
+  if (typeof href !== 'string' || !SITE_ORIGIN.test(href)) return href;
+  const rest = href.replace(SITE_ORIGIN, '');
+  if (/^\/[/\\]/.test(rest)) return href;
+  return rest.startsWith('/') ? rest : `/${rest}`;
+}
+
+export const siteLinks = defineHastPlugin({
+  name: 'site-links',
+  element: {
+    filter: ['a'],
+    visit(node, ctx) {
+      const href = node.properties?.href;
+      const address = toSiteAddress(href);
+      if (address !== href) ctx.setProperty(node, 'href', address);
+    },
+  },
+});

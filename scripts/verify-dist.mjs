@@ -212,6 +212,16 @@ for (const { path, text } of htmlEntries) {
       throw new Error(`Unexpected internal route ${href} in ${file}`);
   }
 
+  // A link to a page of this site is a path. A link by the full address is not
+  // checked against the routes, and it leaves a local or preview build.
+  const fullSelfLink = text.match(
+    /<a\b[^>]*\shref=["']https?:\/\/(?:www\.)?macro-evidence\.com(?::\d+)?(?=[/?#"'])[^>]*>/i,
+  );
+  if (fullSelfLink)
+    throw new Error(
+      `Link to this site by its full address in ${file}: ${fullSelfLink[0]}`,
+    );
+
   const h1Count = (text.match(/<h1\b/gi) || []).length;
   if (h1Count !== 1)
     throw new Error(`Expected exactly one h1 in ${file}; found ${h1Count}`);
