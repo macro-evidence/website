@@ -4,7 +4,7 @@ For maintainers who verify, deploy and check the site. Back to the [guides index
 
 ## Verification
 
-The release path verifies canonical code/configuration formatting, Markdown structure, repository/source constraints, relative links in repository Markdown, frozen identity assets, Astro diagnostics, generated routes and metadata, internal link/resource integrity, security headers, first-party font delivery, licensing material, and the dependency audit.
+The release path verifies canonical code/configuration formatting, Markdown structure, repository/source constraints, script tests, relative links in repository Markdown, frozen identity assets, Astro diagnostics, generated routes and metadata, internal link/resource integrity, security headers, first-party font delivery, licensing material, and the dependency audit.
 
 | Command | Responsibility |
 | --- | --- |
@@ -16,11 +16,12 @@ The release path verifies canonical code/configuration formatting, Markdown stru
 | `npm run check` | Astro diagnostics for the `.astro` files and TypeScript |
 | `npm run verify:toolchain` | Compare the running Node.js version with `.nvmrc` and the running npm version with the `packageManager` field. It needs no installed dependencies. The verification workflow runs it before `npm ci`. Not part of `release:verify` |
 | `npm run verify:source` | Repository/source constraints and durable architecture boundaries. It also checks that the README tree lists every root entry and that the README or a guide documents every package script |
+| `npm test` | Tests of the Markdown plugins, run by the Node.js test runner. `npm run test` is the same command |
 | `npm run verify:links` | Relative links and heading anchors in repository Markdown, and the image sources of HTML images |
 | `npm run verify:assets` | Hash-pinned official identity assets |
 | `npm run copy:licenses` | Exact website and Inter license material carried into built output |
 | `npm run verify:dist` | Generated routes, metadata, links, resources, security, and licensing output |
-| `npm run build` | Run the format check, the lint, source, link and asset gates and the Astro diagnostics, then build `dist`, copy the license texts and verify the output |
+| `npm run build` | Run the format check, the lint, source, link and asset gates, the script tests and the Astro diagnostics, then build `dist`, copy the license texts and verify the output |
 | `npm run release:verify` | Full build plus vulnerability audit of all dependencies |
 | `npm run verify:live` | Read-only comparison of the deployed site with the built output (status, bytes, headers, redirects). Run by hand after a deploy. Not part of `release:verify`. One run by default; `-- --wait <seconds>` repeats the comparison until every check passes or the time ends (right after a deploy the host can need about 4 minutes) |
 

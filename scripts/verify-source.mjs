@@ -89,6 +89,7 @@ const requiredFiles = [
   'src/components/DocumentStatus.astro',
   'src/pages/[...slug].astro',
   'scripts/markdown-plugins.mjs',
+  'scripts/markdown-plugins.test.mjs',
   'src/layouts/Layout.astro',
   'src/components/Header.astro',
   'src/components/Footer.astro',
@@ -511,6 +512,7 @@ if (
     'Prettier must keep repository JSONC files warning-free by disabling trailing commas for JSONC.',
   );
 for (const [name, expected] of Object.entries({
+  test: 'node --test "scripts/*.test.mjs"',
   'verify:toolchain': 'node scripts/verify-toolchain.mjs',
   'verify:source': 'node scripts/verify-source.mjs',
   'verify:links': 'node scripts/verify-links.mjs',
@@ -527,7 +529,7 @@ for (const [name, expected] of Object.entries({
   'lint:markdown': 'markdownlint "**/*.md" --ignore-path .gitignore',
   lint: 'npm run lint:code && npm run lint:markdown',
   build:
-    'npm run format:check && npm run lint && npm run verify:source && npm run verify:links && npm run verify:assets && astro check && astro build && npm run copy:licenses && npm run verify:dist',
+    'npm run format:check && npm run lint && npm run verify:source && npm run verify:links && npm run verify:assets && npm test && astro check && astro build && npm run copy:licenses && npm run verify:dist',
   'release:verify': 'npm run build && npm audit --audit-level=moderate',
 })) {
   if (packageJson.scripts?.[name] !== expected)
