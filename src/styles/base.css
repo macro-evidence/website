@@ -39,10 +39,10 @@ a {
   }
 }
 
-/* Links in policy pages take the link colour and keep the underline, because the body text of a policy page has the
-   same colour as its links. Links on the other pages, and the header, footer and navigation links, keep their own
-   styles. */
-.policy-page a {
+/* Links in the main content take the link colour and keep the underline, so that a link does not look like the text
+   around it. Buttons keep their own colours, because :where() lets their class rules win. The header, footer and
+   navigation links are outside the main content. */
+:where(.site-main) a {
   color: var(--link-text);
 }
 
