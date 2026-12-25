@@ -77,7 +77,7 @@ Macro Evidence may require independent replacement or additional provenance evid
 
 ## 6. Multiple authors or rightsholders
 
-Where proposed material has multiple material co-authors, joint owners, employers, clients, institutions, or other rightsholders whose permission is necessary, the submitter must identify them and provide the applicable rights basis for each required interest. Coverage for the pull-request author does not by itself cover separately owned rights. Macro Evidence may require each relevant natural person to have an [ICLA](/legal/contributor-agreements/icla) and each relevant entity rights-holder to provide an [ECLA](/legal/contributor-agreements/ecla) or other documented authorization, unless an existing licence or permission already supplies the needed rights.
+Where proposed material has multiple material co-authors, joint owners, employers, clients, institutions, or other rightsholders whose permission is necessary, the submitter must identify them and provide the applicable rights basis for each required interest. Coverage for the pull-request author does not by itself cover separately owned rights. Macro Evidence may require each relevant natural person to have an [ICLA](https://macro-evidence.com/legal/contributor-agreements/icla) and each relevant entity rights-holder to provide an [ECLA](https://macro-evidence.com/legal/contributor-agreements/ecla) or other documented authorization, unless an existing licence or permission already supplies the needed rights.
 
 ## 7. Enhanced review for higher-risk material
 

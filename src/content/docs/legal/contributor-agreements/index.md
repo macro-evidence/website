@@ -12,13 +12,13 @@ This page lists Macro Evidence's public contributor-agreement reference forms an
 
 | Document | Covers |
 | --- | --- |
-| [Individual Contributor License Agreement (ICLA)](/legal/contributor-agreements/icla) | Individual Contributor License Agreement reference form |
-| [Entity Contributor License Agreement (ECLA)](/legal/contributor-agreements/ecla) | Entity Contributor License Agreement reference form |
-| [Contributor Agreement Process](/legal/contributor-agreements/process) | Coverage, identity/account binding, execution, private-record, suspension, versioning, and merge-enforcement process |
-| [Contributor Agreement Privacy Notice](/legal/contributor-agreements/privacy) | Privacy treatment for contributor-rights and agreement records |
-| [Third-Party Material Process](/legal/contributor-agreements/third-party-material) | Provenance and rights-review process for non-owned, restricted, or generated material |
-| [GitHub Contributor-Rights Enforcement](/legal/contributor-agreements/github-enforcement) | Security invariants, token domains, caller requirements, suspension/revalidation, and key-rotation rules for the merge gate |
-| [Provenance and Customization Map](/legal/contributor-agreements/provenance-and-customization) | Upstream Harmony provenance and Macro Evidence customization map |
+| [Individual Contributor License Agreement (ICLA)](https://macro-evidence.com/legal/contributor-agreements/icla) | Individual Contributor License Agreement reference form |
+| [Entity Contributor License Agreement (ECLA)](https://macro-evidence.com/legal/contributor-agreements/ecla) | Entity Contributor License Agreement reference form |
+| [Contributor Agreement Process](https://macro-evidence.com/legal/contributor-agreements/process) | Coverage, identity/account binding, execution, private-record, suspension, versioning, and merge-enforcement process |
+| [Contributor Agreement Privacy Notice](https://macro-evidence.com/legal/contributor-agreements/privacy) | Privacy treatment for contributor-rights and agreement records |
+| [Third-Party Material Process](https://macro-evidence.com/legal/contributor-agreements/third-party-material) | Provenance and rights-review process for non-owned, restricted, or generated material |
+| [GitHub Contributor-Rights Enforcement](https://macro-evidence.com/legal/contributor-agreements/github-enforcement) | Security invariants, token domains, caller requirements, suspension/revalidation, and key-rotation rules for the merge gate |
+| [Provenance and Customization Map](https://macro-evidence.com/legal/contributor-agreements/provenance-and-customization) | Upstream Harmony provenance and Macro Evidence customization map |
 
 Publishing these reference and process files does not itself execute a contributor agreement or activate the GitHub merge gate. Agreement execution and repository enforcement become active only through the execution, private-record, and activation controls defined by the Contributor Agreement Process and GitHub Enforcement documentation.
 

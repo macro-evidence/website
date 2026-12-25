@@ -11,7 +11,7 @@ supersededInPartBy:
 ---
 
 > [!NOTE]
-> [Decision 0014](/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository) supersedes the alternative in the section Context that begins "Keep Markdown as the source and render it in the website" and the sentence in the section Decision that begins "Each document has one canonical page, written directly as an Astro page". [Decision 0015](/governance/decisions/0015-publish-the-code-of-conduct-in-full-only-on-the-website) supersedes the four sentences in the section Decision from "A complete distribution copy remains in `.github`" to "stay with both". The rest of this decision remains in force.
+> [Decision 0014](https://macro-evidence.com/governance/decisions/0014-author-normative-documents-as-markdown-in-the-website-repository) supersedes the alternative in the section Context that begins "Keep Markdown as the source and render it in the website" and the sentence in the section Decision that begins "Each document has one canonical page, written directly as an Astro page". [Decision 0015](https://macro-evidence.com/governance/decisions/0015-publish-the-code-of-conduct-in-full-only-on-the-website) supersedes the four sentences in the section Decision from "A complete distribution copy remains in `.github`" to "stay with both". The rest of this decision remains in force.
 
 ## Context
 

@@ -111,7 +111,7 @@ Macro Evidence's current visual identity, including its standalone mark, wordmar
 
 This policy covers the official artwork Macro Evidence uses as its organizational identity. It does not extend a trademark claim to third-party fonts, generic interface icons, or other third-party components that may appear in design or implementation materials; those components remain governed by their own terms.
 
-Macro Evidence publishes current first-party identity files on the [Brand assets](/brand-assets) page. Public availability of official artwork does not grant permission to adopt Macro Evidence's names, marks, or visual identity as another project's identity. Factual and nominative use remains governed by §4, while forks and independent projects remain subject to §§5–6.
+Macro Evidence publishes current first-party identity files on the [Brand assets](https://macro-evidence.com/brand-assets) page. Public availability of official artwork does not grant permission to adopt Macro Evidence's names, marks, or visual identity as another project's identity. Factual and nominative use remains governed by §4, while forks and independent projects remain subject to §§5–6.
 
 ## 8. Registration Status
 

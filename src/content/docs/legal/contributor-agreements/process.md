@@ -93,7 +93,7 @@ The required status is named Contributor rights coverage. A covered pull request
 
 The automated gate is derived from the private coverage state and does not establish authorship, ownership, employer authority, provenance, or truth of contributor representations. Those matters remain subject to the contributor agreement, account binding, provenance review, and human review.
 
-The technical security invariants, trusted-workflow requirements, token formats, expiry rules, exception binding, stale-status controls, and activation requirements are maintained in the [GitHub Contributor-Rights Enforcement](/legal/contributor-agreements/github-enforcement) specification.
+The technical security invariants, trusted-workflow requirements, token formats, expiry rules, exception binding, stale-status controls, and activation requirements are maintained in the [GitHub Contributor-Rights Enforcement](https://macro-evidence.com/legal/contributor-agreements/github-enforcement) specification.
 
 ## 8. Coverage suspension, account compromise, and stale-check control
 

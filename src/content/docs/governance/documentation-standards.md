@@ -4,9 +4,9 @@ title: Documentation Standards
 kicker: Governance
 lead: How Macro Evidence owns, writes, versions and records its documentation and decisions.
 description: "The Macro Evidence Documentation Standards: writing principles, ownership, lifecycle and versioning, decision records, formatting, naming and commit conventions."
-version: 1.1.1
+version: 1.2.0
 status: Active
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 ## 1. Principle
@@ -31,15 +31,15 @@ Public documentation must also be understandable from the public record itself. 
 
 | Content | Canonical home |
 | --- | --- |
-| Organization mission, vision, platform roles, product relationships, durable direction | [Organization & Platform Charter](/governance/organization-charter) |
-| Governance principles, decision-making, review cadence, document precedence | [Governance & Decision-Making Charter](/governance/decision-making) |
+| Organization mission, vision, platform roles, product relationships, durable direction | [Organization & Platform Charter](https://macro-evidence.com/governance/organization-charter) |
+| Governance principles, decision-making, review cadence, document precedence | [Governance & Decision-Making Charter](https://macro-evidence.com/governance/decision-making) |
 | Documentation conventions, ADR grammar, naming and commit conventions | This document |
 | Repository-specific Architecture Decision Records (ADRs) | That repository's own `decisions/` |
-| Cross-cutting Architecture Decision Records (ADRs): the Governance decision series | [Governance decisions](/governance/decisions) |
-| Trademark, brand, and organizational identity policy | [Trademarks Policy](/trademarks) |
-| Code of Conduct and the list of community spaces | [Code of Conduct](/code-of-conduct) and [Community spaces](/community-spaces) |
-| Organization-wide contribution participation, acceptance, and contributor-rights policy | [Contribution Policy](/contribute) |
-| Contributor-agreement legal forms, execution process, privacy notice, third-party-material process, and provenance | [Contributor agreements](/legal/contributor-agreements) |
+| Cross-cutting Architecture Decision Records (ADRs): the Governance decision series | [Governance decisions](https://macro-evidence.com/governance/decisions) |
+| Trademark, brand, and organizational identity policy | [Trademarks Policy](https://macro-evidence.com/trademarks) |
+| Code of Conduct and the list of community spaces | [Code of Conduct](https://macro-evidence.com/code-of-conduct) and [Community spaces](https://macro-evidence.com/community-spaces) |
+| Organization-wide contribution participation, acceptance, and contributor-rights policy | [Contribution Policy](https://macro-evidence.com/contribute) |
+| Contributor-agreement legal forms, execution process, privacy notice, third-party-material process, and provenance | [Contributor agreements](https://macro-evidence.com/legal/contributor-agreements) |
 | Organization-wide GitHub community-health files | [`macro-evidence/.github`](https://github.com/macro-evidence/.github) |
 | Repository-specific setup, development, implementation, usage, and current runtime behavior | That repository's own documentation |
 | Public organization overview | [`.github` profile README](https://github.com/macro-evidence/.github/blob/main/profile/README.md) |
@@ -73,7 +73,7 @@ ADRs record durable decisions, not meeting notes or private deliberation. An ADR
 ### 5.1 Placement and numbering
 
 - Repository-specific decisions live in that repository's own `decisions/` directory. The decisions of one repository form that repository's decision series.
-- Decisions that genuinely apply across multiple repositories or to Macro Evidence's organization-level structure form the Governance decision series. Each is published as a page under `/governance/decisions`, and the [Governance decisions](/governance/decisions) page is the index of the series.
+- Decisions that genuinely apply across multiple repositories or to Macro Evidence's organization-level structure form the Governance decision series. Each is published as a page under `/governance/decisions`, and the [Governance decisions](https://macro-evidence.com/governance/decisions) page is the index of the series.
 - Each decision series is numbered separately and sequentially. A number identifies a decision only within its series. A number is never reassigned, and no series is renumbered to merge it with another.
 - One file or page records one decision boundary and is named `NNNN-short-title`. A decision in a repository series is a Markdown file named `NNNN-short-title.md`.
 - Within the same series, refer to a decision as `decision NNNN`.
@@ -206,7 +206,7 @@ Exact verification tools, versions, dependency locks, and CI implementation are 
 - Use prose for rationale, assumptions, decisions, and explanations.
 - Use fenced code blocks for commands, configuration, and examples.
 - Use directory trees when repository structure is itself relevant.
-- Use absolute URLs where content must render correctly outside a repository context; use relative links for same-repository references.
+- Use absolute URLs where content must render correctly outside a repository context; use relative links for same-repository references. A link from one published website document to another published page uses the absolute `https://macro-evidence.com/` address.
 - Governance and policy documents use their version/status block rather than a brand tagline.
 - Standalone brand-facing documents may use a one-line descriptor or tagline when it is part of that document's role and does not duplicate surrounding platform identity.
 
@@ -250,7 +250,7 @@ A commit body, where one is used, is a list of bullets. Each bullet starts with 
 
 A squash-merge commit message may end with attribution trailers, after the bullets and a blank line. The pull request author lists in the pull request description the people to credit, and a maintainer adds the trailers when the pull request is merged. These trailers are used:
 
-- `Co-authored-by:` credits a person who worked on the change jointly with the author. The author decides whom to list, and each person listed consents to being listed. The contribution of a listed person is covered by the [Contribution Policy](/contribute) in the same way as the author's.
+- `Co-authored-by:` credits a person who worked on the change jointly with the author. The author decides whom to list, and each person listed consents to being listed. The contribution of a listed person is covered by the [Contribution Policy](https://macro-evidence.com/contribute) in the same way as the author's.
 - `Reported-by:` credits a person who reported the problem that the change fixes, including a security report after its disclosure. A maintainer may ask the reporter whether to add the trailer.
 - `Suggested-by:` credits a person who proposed the change, for example in a feature request. A maintainer may ask the person whether to add the trailer.
 - `Reviewed-by:` names a maintainer, other than the author, who reviewed the pull request.
@@ -262,6 +262,11 @@ A trailer names a person by name and email address. The GitHub noreply address i
 The Verification and Documentation sections of a pull request description are easier to read as bullets. This is a recommendation, not a requirement.
 
 ## Changelog
+
+### 1.2.0 (2026-12-25)
+
+- MINOR. Adds to section 7 the address form for a link from one published website document to another published page, a new convention.
+- Writes the links of this document in that form.
 
 ### 1.1.1 (2026-12-22)
 

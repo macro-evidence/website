@@ -69,13 +69,13 @@ Where an agreement applies:
 
 The applicable contributor agreement controls the legal terms of the grant. It cannot grant Macro Evidence rights in third-party material that the contributor or entity does not control. A pull request checkbox, issue comment, DCO sign-off, or this policy is not a substitute for an executed agreement where one is required.
 
-The canonical public process is maintained in the [Contributor Agreement Process](/legal/contributor-agreements/process). The public ICLA/ECLA reference forms, privacy notice, third-party-material process, and provenance notice are listed on the [Contributor agreements](/legal/contributor-agreements) page. GitHub merge enforcement may be automated, but the **Contributor rights coverage** status exposes only the non-sensitive result needed for merge control. There is no blanket contributor-rights bypass merely because an account is an organization member, collaborator, or previously accepted contributor.
+The canonical public process is maintained in the [Contributor Agreement Process](https://macro-evidence.com/legal/contributor-agreements/process). The public ICLA/ECLA reference forms, privacy notice, third-party-material process, and provenance notice are listed on the [Contributor agreements](https://macro-evidence.com/legal/contributor-agreements) page. GitHub merge enforcement may be automated, but the **Contributor rights coverage** status exposes only the non-sensitive result needed for merge control. There is no blanket contributor-rights bypass merely because an account is an organization member, collaborator, or previously accepted contributor.
 
 ## 5. Employer, entity, and third-party material
 
 If your employer or another organization owns or may control rights in your proposed contribution, make sure the applicable individual and entity contributor-rights coverage is in place before merge.
 
-Third-party code, documentation, data, media, generated material, or other non-owned material must be identified and handled under the [Third-Party Material Process](/legal/contributor-agreements/third-party-material) and must be compatible with the affected repository's licensing and provenance requirements. Do not present third-party work as your own. Provide complete source and restriction information known to you when non-owned material is proposed for inclusion.
+Third-party code, documentation, data, media, generated material, or other non-owned material must be identified and handled under the [Third-Party Material Process](https://macro-evidence.com/legal/contributor-agreements/third-party-material) and must be compatible with the affected repository's licensing and provenance requirements. Do not present third-party work as your own. Provide complete source and restriction information known to you when non-owned material is proposed for inclusion.
 
 Contributors and entity signatories must notify Macro Evidence if they later become aware that a material rights or provenance representation was inaccurate, or if entity authorization relevant to future contributions changes.
 
@@ -83,13 +83,13 @@ Macro Evidence may request additional identity, authority, rights, provenance, o
 
 ## 6. Contribution process
 
-The [Contribution guide](/contribute/guide) explains how to report a problem or propose a change.
+The [Contribution guide](https://macro-evidence.com/contribute/guide) explains how to report a problem or propose a change.
 
 The organization-wide GitHub contribution guide is maintained in [`macro-evidence/.github`](https://github.com/macro-evidence/.github/blob/main/CONTRIBUTING.md).
 
 Repository-specific setup, development, testing, data, architecture, and verification instructions belong to the affected repository. For substantial changes, contributors should discuss scope before investing significant implementation effort when the repository guidance asks them to do so.
 
-Contributions are also subject to the organization-wide [Code of Conduct](/code-of-conduct) unless a repository publishes a more specific applicable policy.
+Contributions are also subject to the organization-wide [Code of Conduct](https://macro-evidence.com/code-of-conduct) unless a repository publishes a more specific applicable policy.
 
 Security vulnerabilities must not be reported through a public contribution. Follow the affected repository's security policy; the organization-wide default is maintained in [`macro-evidence/.github`](https://github.com/macro-evidence/.github/blob/main/SECURITY.md).
 
