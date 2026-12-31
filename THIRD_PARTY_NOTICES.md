@@ -18,10 +18,10 @@ Inter is distributed with the website as a first-party-served variable webfont. 
 | Field | Value |
 | --- | --- |
 | Font | Inter |
-| Build package | `@fontsource-variable/inter@5.3.2` |
+| Build package | `@fontsource-variable/inter@6.0.1` |
 | Package license | OFL-1.1 |
 | Upstream attribution | `Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)` |
-| Package integrity | `sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==` |
+| Package integrity | `sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==` |
 
 The package version and the integrity value equal the entries in `package.json` and `package-lock.json`, and the source check enforces this. The production build copies the exact-pinned package's bundled OFL text verbatim to `/licenses/inter-OFL-1.1.txt` and writes `/licenses/inter-NOTICE.txt` from the package metadata's upstream attribution. This keeps the license text and authoritative attribution distinct without substituting an informal creator credit.
 

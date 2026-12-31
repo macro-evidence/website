@@ -378,7 +378,7 @@ for (const required of [
   "distLicenses, 'inter-OFL-1.1.txt'",
   "distLicenses, 'inter-NOTICE.txt'",
   "packageManifest.name !== '@fontsource-variable/inter'",
-  "packageManifest.version !== '5.3.2'",
+  "packageManifest.version !== '6.0.1'",
   "packageManifest.license !== 'OFL-1.1'",
   "metadata?.license?.type !== 'OFL-1.1'",
   'metadata?.license?.attribution',
@@ -430,9 +430,9 @@ for (const dependencyGroup of ['dependencies', 'devDependencies']) {
       );
   }
 }
-if (packageJson.dependencies?.['@fontsource-variable/inter'] !== '5.3.2') {
+if (packageJson.dependencies?.['@fontsource-variable/inter'] !== '6.0.1') {
   throw new Error(
-    'Inter build dependency must remain exactly pinned to @fontsource-variable/inter@5.3.2.',
+    'Inter build dependency must remain exactly pinned to @fontsource-variable/inter@6.0.1.',
   );
 }
 if (packageJson.devDependencies?.['markdownlint-cli'] !== '0.50.1')
@@ -550,11 +550,11 @@ const interLock =
   packageLock.packages?.['node_modules/@fontsource-variable/inter'];
 if (
   !interLock ||
-  interLock.version !== '5.3.2' ||
+  interLock.version !== '6.0.1' ||
   interLock.resolved !==
-    'https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz' ||
+    'https://registry.npmjs.org/@fontsource-variable/inter/-/inter-6.0.1.tgz' ||
   interLock.integrity !==
-    'sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==' ||
+    'sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==' ||
   interLock.license !== 'OFL-1.1'
 ) {
   throw new Error('Inter dependency lock/provenance constraint drifted.');
